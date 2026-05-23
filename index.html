@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="異文化マネジメント適応診断 — 海外赴任・グローバルチームにおける文化摩擦リスクを可視化するエンタープライズ向けアセスメント">
+<meta name="theme-color" content="#060c18">
+<title>Global Readiness Assessment | 異文化マネジメント適応診断 v3</title>
+
+<!--
+  ================================================================
+  Global Readiness Assessment v3.0
+  © Kotaro Imamura / 今村孝太郎 All Rights Reserved.
+  Developed & Designed by Kotaro Imamura
+  Global Education Consultant / Cross-Cultural Strategy Designer
+
+  Based on:
+  - Erin Meyer "The Culture Map"
+  - Cultural Intelligence (CQ) Framework
+  - Hofstede's Cultural Dimensions
+  - Global Leadership Research (CCL, IMD, INSEAD)
+  ================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+/* ================================================================
+   DESIGN TOKENS — v3
+================================================================ */
+:root {
+  /* Core palette */
+  --ink-950: #030810;
+  --ink-900: #060c18;
+  --ink-800: #0a1425;
+  --ink-700: #0f1d36;
+  --ink-600: #162845;
+  --ink-500: #1e3658;
+  --ink-400: #27466e;
+
+  --slate-100: #f1f4f9;
+  --slate-200: #e4e9f2;
+  --slate-300: #c9d3e4;
+  --slate-400: #8fa3be;
+  --slate-500: #607b9a;
+  --slate-600: #435972;
+
+  --blue-vivid: #2563eb;
+  --blue-bright: #3b82f6;
+  --blue-light: #60a5fa;
+  --blue-dim: rgba(59,130,246,.1);
+  --blue-bd: rgba(59,130,246,.24);
+  --blue-glow: rgba(37,99,235,.4);
+
+  --teal: #0891b2;
+  --emerald: #059669;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --violet: #7c3aed;
+  --sky: #0284c7;
+
+  --glass-bg: rgba(10,20,37,.75);
+  --glass-bg2: rgba(255,255,255,.035);
+  --glass-bd: rgba(255,255,255,.065);
+
+  --t1: rgba(255,255,255,.95);
+  --t2: rgba(255,255,255,.64);
+  --t3: rgba(255,255,255,.36);
+  --t4: rgba(255,255,255,.16);
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', 'Hiragino Mincho ProN', serif;
+  --font-body: 'DM Sans', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --font-mono: 'DM Mono', 'Menlo', monospace;
+
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-2xl: 38px;
+  --r-full: 9999px;
+
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ================================================================
+   RESET & BASE
+================================================================ */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; font-size:16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--ink-900);
+  color: var(--t1);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button { cursor:pointer; font-family:inherit; border:none; outline:none; }
+button:focus-visible { outline:2px solid var(--blue-bright); outline-offset:3px; }
+
+/* ================================================================
+   SCREEN SYSTEM
+================================================================ */
+.sc { display:none; min-height:100vh; width:100%; flex-direction:column; align-items:center; }
+.sc.on { display:flex; }
+
+/* ================================================================
+   ANIMATIONS
+================================================================ */
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes scaleIn { from{opacity:0;transform:scale(.93)} to{opacity:1;transform:scale(1)} }
+@keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+@keyframes spin { to{transform:rotate(360deg)} }
+@keyframes scan { 0%{transform:translateY(-100%)} 100%{transform:translateY(800%)} }
+@keyframes pulseRing { 0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.35)} 50%{box-shadow:0 0 0 16px rgba(37,99,235,0)} }
+@keyframes barFill { from{width:0} to{width:var(--w)} }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+.au  { animation:fadeUp .65s var(--ease-out) both; }
+.au1 { animation-delay:.08s; }
+.au2 { animation-delay:.17s; }
+.au3 { animation-delay:.28s; }
+.au4 { animation-delay:.40s; }
+.au5 { animation-delay:.54s; }
+.au6 { animation-delay:.70s; }
+.ai  { animation:fadeIn .5s var(--ease-out) both; }
+.asi { animation:scaleIn .5s var(--ease-out) both; }
+
+/* ================================================================
+   SHARED COMPONENTS
+================================================================ */
+.eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  letter-spacing:2.5px; text-transform:uppercase; color:var(--blue-light);
+  background:var(--blue-dim); border:1px solid var(--blue-bd);
+  padding:6px 18px; border-radius:var(--r-full);
+}
+.eyebrow::before { content:''; width:6px; height:6px; background:var(--blue-bright); border-radius:50%; flex-shrink:0; }
+
+.divider { display:flex; align-items:center; gap:16px; width:100%; max-width:360px; margin:0 auto; }
+.divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent); }
+.divider-gem { width:8px; height:8px; background:var(--blue-vivid); transform:rotate(45deg); flex-shrink:0; border-radius:1px; }
+
+.btn-primary {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:linear-gradient(135deg, var(--blue-vivid) 0%, #1d4ed8 100%);
+  color:#fff; font-family:var(--font-body); font-size:15px; font-weight:600;
+  padding:16px 44px; border-radius:var(--r-full);
+  box-shadow:0 8px 32px rgba(37,99,235,.38), 0 1px 2px rgba(0,0,0,.3);
+  transition:transform .22s var(--ease-out), box-shadow .22s var(--ease-out);
+  letter-spacing:.2px;
+}
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 16px 40px rgba(37,99,235,.5); }
+.btn-primary:active { transform:translateY(0); }
+
+.btn-ghost {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:transparent; color:var(--slate-400); font-family:var(--font-body);
+  font-size:14px; font-weight:500; padding:12px 26px;
+  border:1.5px solid rgba(255,255,255,.1); border-radius:var(--r-full);
+  transition:border-color .2s, color .2s;
+}
+.btn-ghost:hover { border-color:rgba(255,255,255,.28); color:var(--t1); }
+
+.card {
+  background:var(--glass-bg);
+  border:1px solid var(--glass-bd);
+  border-radius:var(--r-xl);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+
+.sec-label { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+.sec-label-text { font-family:var(--font-mono); font-size:9.5px; font-weight:500; letter-spacing:3px; text-transform:uppercase; color:var(--slate-500); white-space:nowrap; }
+.sec-label-line { flex:1; height:1px; background:rgba(255,255,255,.055); }
+
+/* ================================================================
+   SCREEN: INTRO
+================================================================ */
+#s-intro {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(37,99,235,.2) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 88% 88%, rgba(8,145,178,.14) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 12% 78%, rgba(124,58,237,.09) 0%, transparent 50%),
+    linear-gradient(180deg, var(--ink-800) 0%, var(--ink-900) 60%, var(--ink-950) 100%);
+  position:relative; overflow:hidden;
+  justify-content:center; padding:72px 24px 80px;
+}
+#s-intro::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+
+/* Floating orbs */
+.orb { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; will-change:transform; }
+.orb-1 { width:520px; height:520px; background:rgba(37,99,235,.14); top:-160px; right:-160px; animation:float 13s ease-in-out infinite; }
+.orb-2 { width:320px; height:320px; background:rgba(8,145,178,.11); bottom:5%; left:-90px; animation:float 10s ease-in-out infinite 2s; }
+.orb-3 { width:200px; height:200px; background:rgba(124,58,237,.09); top:42%; right:6%; animation:float 16s ease-in-out infinite 4s; }
+
+.intro-inner { max-width:600px; width:100%; text-align:center; position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; }
+
+.intro-badge {
+  font-family:var(--font-mono); font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--blue-light); background:var(--blue-dim); border:1px solid var(--blue-bd);
+  padding:5px 18px; border-radius:var(--r-full); margin-bottom:28px;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.intro-badge::before { content:''; width:5px; height:5px; background:var(--blue-bright); border-radius:50%; animation:pulseRing 2.5s ease-in-out infinite; }
+
+.intro-title {
+  font-family:var(--font-display);
+  font-size:clamp(2.8rem,9vw,5rem);
+  font-weight:700; line-height:1.0;
+  color:var(--t1); letter-spacing:-.5px;
+}
+.intro-title-accent {
+  background:linear-gradient(125deg, #60a5fa 0%, #a78bfa 40%, #34d399 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 5s linear infinite;
+  display:block;
+}
+.intro-subtitle {
+  font-family:var(--font-display); font-style:italic;
+  font-size:clamp(.82rem,2.5vw,.95rem);
+  color:var(--t3); letter-spacing:2px; margin-top:10px;
+  text-transform:uppercase;
+}
+
+.intro-divider { margin:32px 0; }
+
+.intro-desc { font-size:14.5px; line-height:1.95; color:var(--t2); max-width:480px; text-align:center; }
+.intro-desc strong { color:var(--t1); font-weight:600; }
+
+/* Target roles strip */
+.target-strip {
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  margin-top:28px; margin-bottom:8px;
+}
+.target-tag {
+  font-family:var(--font-mono); font-size:9px; letter-spacing:1px; text-transform:uppercase;
+  color:var(--slate-400); background:var(--glass-bg2); border:1px solid var(--glass-bd);
+  padding:5px 14px; border-radius:var(--r-full);
+}
+
+/* Stats strip */
+.stats-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; width:100%; margin-top:36px; }
+.stat-card {
+  background:var(--glass-bg2); border:1px solid var(--glass-bd);
+  border-radius:var(--r-lg); padding:20px 12px; text-align:center;
+}
+.stat-val { font-family:var(--font-display); font-size:2rem; font-weight:700; color:var(--t1); }
+.stat-lbl { font-size:10px; color:var(--t3); margin-top:4px; line-height:1.4; font-family:var(--font-mono); letter-spacing:.5px; }
+
+.cta-row { display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:48px; }
+
+/* Ticker */
+.ticker-wrap { width:100%; overflow:hidden; margin-top:48px; border-top:1px solid var(--glass-bd); border-bottom:1px solid var(--glass-bd); padding:10px 0; }
+.ticker-track { display:flex; width:max-content; animation:ticker 28s linear infinite; }
+.ticker-item {
+  font-family:var(--font-mono); font-size:9px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--slate-500); padding:0 40px; white-space:nowrap;
+}
+.ticker-item span { color:var(--blue-light); }
+
+/* ================================================================
+   SCREEN: QUESTION
+================================================================ */
+#s-q {
+  background:
+    radial-gradient(ellipse 80% 30% at 50% 0%, rgba(37,99,235,.07) 0%, transparent 60%),
+    linear-gradient(180deg, var(--ink-800) 0%, var(--ink-900) 100%);
+  padding-top:0; overflow:hidden; justify-content:flex-start;
+}
+
+/* Top bar */
+.q-bar {
+  width:100%; position:sticky; top:0; z-index:100;
+  background:rgba(6,12,24,.85);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--glass-bd);
+  padding:14px 20px;
+}
+.q-bar-inner { max-width:640px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+.q-bar-top { display:flex; justify-content:space-between; align-items:center; }
+
+.axis-pill {
+  font-family:var(--font-mono); font-size:9px; font-weight:500;
+  letter-spacing:1.5px; text-transform:uppercase;
+  padding:4px 14px; border-radius:var(--r-full); border:1px solid;
+}
+.q-counter { font-size:12px; color:var(--t3); font-weight:500; font-family:var(--font-mono); }
+
+.prog-track { height:2px; background:rgba(255,255,255,.07); border-radius:var(--r-full); overflow:hidden; }
+.prog-fill {
+  height:100%;
+  background:linear-gradient(90deg, var(--blue-vivid), var(--blue-light), var(--teal));
+  border-radius:var(--r-full);
+  transition:width .6s var(--ease-out);
+  width:0%;
+}
+
+/* Question body */
+.q-body { flex:1; width:100%; max-width:640px; padding:32px 22px 120px; margin:0 auto; }
+
+.q-num {
+  font-family:var(--font-display); font-size:7rem; font-weight:700;
+  color:rgba(255,255,255,.04); line-height:1; user-select:none;
+  margin-bottom:-18px;
+}
+.q-axis-tag {
+  font-family:var(--font-mono); font-size:10px; letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:8px;
+}
+
+/* Scenario card — mini case study display */
+.q-scenario {
+  background:rgba(37,99,235,.07);
+  border:1px solid rgba(37,99,235,.22);
+  border-left:4px solid var(--blue-bright);
+  border-radius:var(--r-md); padding:20px 22px; margin-bottom:24px;
+  font-size:15px; color:rgba(255,255,255,.8); line-height:1.9;
+  box-shadow: 0 2px 16px rgba(37,99,235,.1);
+}
+.q-scenario-label {
+  font-family:var(--font-mono); font-size:9px; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--blue-light); margin-bottom:10px; display:flex; align-items:center; gap:7px;
+}
+.q-scenario-label::before { content:''; width:5px; height:5px; background:var(--blue-bright); border-radius:50%; }
+
+.q-text {
+  font-family:var(--font-display); font-size:clamp(1.2rem,4.2vw,1.65rem);
+  font-weight:600; color:var(--t1); line-height:1.5; margin-bottom:10px;
+}
+
+/* Scene annotation */
+.q-scene-note {
+  font-size:11.5px; color:var(--slate-500); margin-bottom:8px;
+  display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;
+}
+.q-scene-note .scene-label {
+  font-family:var(--font-mono); font-size:9px; letter-spacing:1px; text-transform:uppercase;
+  color:var(--blue-light); opacity:.8;
+}
+.q-scene-note .scene-party {
+  font-family:var(--font-mono); font-size:9px; letter-spacing:1px; text-transform:uppercase;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  padding:2px 9px; border-radius:var(--r-full); color:var(--slate-300);
+}
+
+.q-hint { font-size:11.5px; color:var(--t3); font-style:italic; margin-bottom:32px; }
+
+/* Scale labels */
+.scale-labels {
+  display:flex; justify-content:space-between;
+  font-size:10px; color:var(--t3); margin-bottom:10px; padding:0 2px;
+  font-family:var(--font-mono); letter-spacing:.3px;
+}
+
+/* Answer buttons — richer labels */
+.ans-row { display:flex; gap:7px; margin-bottom:32px; }
+.ans-btn {
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;
+  background:var(--glass-bg2); border:1.5px solid rgba(255,255,255,.07);
+  border-radius:var(--r-lg); padding:15px 4px;
+  transition:transform .18s var(--ease-out), background .18s, border-color .18s, box-shadow .18s;
+  -webkit-tap-highlight-color:transparent;
+  position:relative; overflow:hidden;
+}
+.ans-btn::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,.03), transparent);
+  pointer-events:none;
+}
+.ans-btn:hover { background:var(--blue-dim); border-color:var(--blue-bd); transform:translateY(-4px); }
+.ans-btn.sel {
+  background:linear-gradient(145deg, var(--ink-600), var(--ink-500));
+  border-color:var(--blue-bright);
+  box-shadow:0 4px 24px rgba(37,99,235,.28); transform:translateY(-4px);
+}
+.ans-num { font-size:1.2rem; font-weight:700; color:var(--slate-400); transition:color .18s; }
+.ans-btn.sel .ans-num { color:var(--blue-light); }
+.ans-lbl { font-size:8px; font-weight:500; color:var(--t3); text-align:center; line-height:1.45; transition:color .18s; padding:0 2px; }
+.ans-btn.sel .ans-lbl { color:var(--t2); }
+
+/* Tradeoff note */
+.q-tradeoff {
+  font-size:11px; color:var(--slate-600); text-align:center;
+  font-family:var(--font-mono); letter-spacing:.5px; margin-bottom:24px;
+}
+.q-tradeoff span { color:var(--slate-400); }
+
+/* Nav */
+.q-nav { display:flex; justify-content:space-between; align-items:center; }
+.btn-next {
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg, var(--blue-vivid), #1d4ed8);
+  color:#fff; font-family:var(--font-body); font-size:14px; font-weight:600;
+  padding:14px 32px; border-radius:var(--r-full);
+  box-shadow:0 6px 24px rgba(37,99,235,.32);
+  transition:transform .2s var(--ease-out), box-shadow .2s, opacity .2s;
+  opacity:.32; pointer-events:none;
+}
+.btn-next.rdy { opacity:1; pointer-events:auto; }
+.btn-next.rdy:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(37,99,235,.44); }
+
+/* ================================================================
+   SCREEN: MIDPOINT
+================================================================ */
+#s-mid {
+  background:linear-gradient(155deg, var(--ink-700) 0%, var(--ink-900) 100%);
+  justify-content:center; padding:60px 24px;
+}
+.mid-inner { max-width:480px; width:100%; text-align:center; }
+.mid-icon {
+  width:80px; height:80px; border-radius:50%;
+  background:var(--blue-dim); border:1px solid var(--blue-bd);
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.4rem; margin:0 auto 32px;
+  animation:pulseRing 3s ease-in-out infinite;
+}
+.mid-title { font-family:var(--font-display); font-size:2.4rem; font-weight:700; color:var(--t1); margin-bottom:14px; }
+.mid-body { font-size:14px; color:var(--t2); line-height:1.9; margin-bottom:36px; }
+.mid-insight-card {
+  background:var(--glass-bg2); border:1px solid var(--blue-bd);
+  border-radius:var(--r-lg); padding:24px; text-align:left; margin-bottom:40px;
+}
+.mid-insight-ey { font-family:var(--font-mono); font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--blue-light); margin-bottom:12px; }
+.mid-insight-tx { font-size:13.5px; color:var(--t2); line-height:1.8; }
+
+/* ================================================================
+   SCREEN: LOADING
+================================================================ */
+#s-load { background:var(--ink-950); justify-content:center; padding:60px 24px; }
+.load-inner { max-width:420px; width:100%; text-align:center; }
+
+.spinner { width:88px; height:88px; position:relative; margin:0 auto 40px; }
+.ring { position:absolute; inset:0; border-radius:50%; border:2px solid transparent; }
+.ring-1 { border-top-color:var(--blue-bright); animation:spin 1.0s linear infinite; }
+.ring-2 { inset:12px; border-bottom-color:rgba(59,130,246,.4); animation:spin 1.7s linear infinite reverse; }
+.ring-3 { inset:24px; border-left-color:rgba(59,130,246,.2); animation:spin 2.6s linear infinite; }
+
+.load-title { font-family:var(--font-display); font-size:1.9rem; font-weight:600; color:var(--t1); margin-bottom:8px; }
+.load-sub { font-size:13px; color:var(--t3); margin-bottom:36px; }
+
+.load-steps { display:flex; flex-direction:column; gap:12px; text-align:left; }
+.load-step { display:flex; align-items:center; gap:14px; font-size:13px; color:var(--t3); transition:color .5s; }
+.step-dot {
+  width:22px; height:22px; flex-shrink:0; border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.12);
+  display:flex; align-items:center; justify-content:center;
+  transition:all .4s var(--ease-out);
+}
+.load-step.done .step-dot { background:var(--blue-vivid); border-color:var(--blue-vivid); }
+.load-step.done { color:var(--t1); }
+.step-check { font-size:9px; color:#fff; font-weight:900; display:none; }
+.load-step.done .step-check { display:block; }
+
+/* ================================================================
+   RESULT HERO — premium KPI redesign
+   情報優先順位: タイプ名 → 総合スコア（主役・中央大） → 2軸指標 → 属性タグ
+================================================================ */
+#s-result {
+  background: #f0f2f8;
+  color: var(--ink-900);
+  align-items:stretch; padding:0;
+}
+
+.r-hero {
+  background:
+    radial-gradient(ellipse 60% 60% at 20% 110%, rgba(124,58,237,.5) 0%, transparent 52%),
+    radial-gradient(ellipse 50% 45% at 85% -5%,  rgba(37,99,235,.4)  0%, transparent 52%),
+    radial-gradient(ellipse 35% 35% at 100% 78%, rgba(168,85,247,.22) 0%, transparent 50%),
+    linear-gradient(152deg, #150828 0%, #0d1a38 45%, #060c18 100%);
+  padding: 56px 24px 72px;
+  text-align: center;
+  position: relative; overflow: hidden; width: 100%;
+}
+.r-hero::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 52px 52px; pointer-events:none;
+}
+.r-hero::after {
+  content:''; position:absolute;
+  width: 420px; height: 420px; border-radius:50%;
+  background: radial-gradient(circle, rgba(139,92,246,.14) 0%, transparent 68%);
+  top: -160px; right: -100px; pointer-events:none;
+}
+.r-hero-inner {
+  max-width: 680px; margin: 0 auto;
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+/* Layer 0: eyebrow meta */
+.r-meta-row {
+  display: flex; justify-content: center; align-items: center;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.r-level-badge {
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 2.5px;
+  text-transform: uppercase; padding: 5px 18px; border-radius: var(--r-full);
+  border: 1px solid; display: inline-block; font-weight: 600;
+}
+
+/* Layer 1: Type identity */
+.r-type-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 4.0rem);
+  font-weight: 700; color: var(--t1); line-height: 1.0;
+  margin-bottom: 8px; letter-spacing: -.5px;
+}
+.r-tagline {
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(.88rem, 2.6vw, 1.1rem);
+  color: rgba(255,255,255,.42); margin-bottom: 0;
+}
+
+/* ─── Layer 2: KPI block ─── */
+.hero-kpi-block {
+  width: 100%; margin: 36px 0 28px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+
+/* PRIMARY: total score — the hero number */
+.hero-score-primary {
+  display: flex; flex-direction: column; align-items: center;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 28px;
+  padding: 38px 64px 34px;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  position: relative; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(124,58,237,.18), 0 28px 72px rgba(0,0,0,.45);
+}
+.hero-score-primary::before {
+  content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width: 88px; height: 2px;
+  background: linear-gradient(90deg, transparent, #a78bfa, transparent);
+}
+.hero-score-eyebrow {
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 3.5px;
+  text-transform: uppercase; color: rgba(167,139,250,.7);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+}
+.hero-score-eyebrow::before,
+.hero-score-eyebrow::after {
+  content:''; flex:1; max-width:28px; height:1px;
+  background: linear-gradient(90deg, transparent, rgba(167,139,250,.4));
+}
+.hero-score-eyebrow::after { transform:scaleX(-1); }
+
+.hero-score-num {
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 15vw, 8rem);
+  font-weight: 700; line-height: 1; color: #fff;
+  letter-spacing: -4px;
+}
+.hero-score-unit {
+  font-family: var(--font-mono); font-size: 1.6rem;
+  color: rgba(255,255,255,.3); font-weight: 400; letter-spacing: 0;
+  vertical-align: 0.5em; margin-left: 3px;
+}
+.hero-score-sublabel {
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,.28);
+  margin-top: 12px;
+}
+
+/* SECONDARY: 2 metric cards side-by-side */
+.hero-metrics-row {
+  display: flex; justify-content: center; gap: 12px;
+  width: 100%;
+}
+.hero-metric-card {
+  flex: 1; max-width: 210px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px; padding: 22px 24px;
+  text-align: left;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  position: relative; overflow: hidden;
+  transition: border-color .22s, background .22s;
+}
+.hero-metric-card:hover {
+  border-color: rgba(255,255,255,.15);
+  background: rgba(255,255,255,.07);
+}
+.hero-metric-card::before {
+  content:''; position:absolute; left:0; top:18%; bottom:18%;
+  width: 2px; border-radius: 2px;
+}
+.hero-metric-card.accent-adapt::before { background: linear-gradient(180deg, #34d399, #059669); }
+.hero-metric-card.accent-top::before   { background: linear-gradient(180deg, #c4b5fd, #7c3aed); }
+
+.hero-metric-label {
+  font-family: var(--font-mono); font-size: 8px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: rgba(255,255,255,.3);
+  margin-bottom: 10px; display: block;
+}
+.hero-metric-value {
+  font-family: var(--font-display); font-size: 2.4rem;
+  font-weight: 700; color: #fff; line-height: 1; letter-spacing: -1px;
+  display: flex; align-items: baseline; gap: 3px;
+}
+.hero-metric-value .unit {
+  font-size: 1rem; color: rgba(255,255,255,.35);
+  font-weight: 400; letter-spacing: 0;
+}
+.hero-metric-sub {
+  font-size: 11.5px; color: rgba(255,255,255,.3);
+  margin-top: 7px; line-height: 1.45;
+  font-family: var(--font-body);
+}
+.hero-metric-card.accent-adapt .hero-metric-value { color: #34d399; }
+.hero-metric-card.accent-top   .hero-metric-value { color: #c4b5fd; }
+
+/* Layer 3: sub-attrs — quiet, bottom */
+.sub-attrs {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 7px; margin-top: 0;
+}
+.sub-attr {
+  font-family: var(--font-mono); font-size: 8px; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,.32);
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+  padding: 4px 13px; border-radius: var(--r-full);
+}
+
+/* legacy score-ring-row hidden — replaced */
+.score-ring-row { display: none; }
+
+/* ================================================================
+   RESULT BODY — enhanced design
+================================================================ */
+.r-body { width:100%; max-width:800px; margin:0 auto; padding:44px 20px 80px; display:flex; flex-direction:column; gap:0; }
+.r-section { margin-bottom:44px; }
+
+/* Section label — enhanced */
+.sec-label { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+.sec-label-icon {
+  width:32px; height:32px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; flex-shrink:0;
+}
+.sec-label-text { font-family:var(--font-mono); font-size:9.5px; font-weight:500; letter-spacing:3px; text-transform:uppercase; color:var(--slate-500); white-space:nowrap; }
+.sec-label-line { flex:1; height:1px; background:rgba(0,0,0,.08); }
+
+/* Base card */
+.r-card {
+  background:#fff; border:1px solid #dde3ef;
+  border-radius:20px; padding:28px;
+  box-shadow:0 4px 24px rgba(0,0,0,.07);
+}
+
+/* Summary block */
+.summary-block {
+  background: linear-gradient(135deg, #1e1b4b 0%, #1e3a5f 100%);
+  border:1px solid rgba(124,58,237,.3);
+  border-radius:20px; padding:32px;
+  box-shadow:0 8px 32px rgba(124,58,237,.15);
+}
+.summary-text { font-size:14.5px; color:rgba(255,255,255,.8); line-height:2.0; }
+.summary-text strong { color:#fff; font-weight:600; }
+
+/* Strength cards — colored top border */
+.items-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+@media(min-width:560px) { .items-grid { grid-template-columns:repeat(3,1fr); } }
+.item-card {
+  background:#fff; border:1px solid #dde3ef;
+  border-top:3px solid transparent;
+  border-radius:16px; padding:22px;
+  box-shadow:0 3px 12px rgba(0,0,0,.05);
+  display:flex; flex-direction:column; gap:12px;
+  transition:transform .2s, box-shadow .2s;
+}
+.item-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,.1); }
+.strength-card { border-top-color:#059669; }
+.challenge-card { border-top-color:#dc2626; }
+.item-card-ico { font-size:1.8rem; }
+.item-card-text { font-size:13.5px; color:var(--ink-600); line-height:1.8; }
+
+/* Friction — red accent */
+.friction-list { display:flex; flex-direction:column; gap:12px; }
+.friction-item {
+  background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+  border:1px solid #fecaca; border-left:4px solid #dc2626;
+  border-radius:14px; padding:20px; display:flex; gap:16px; align-items:flex-start;
+  box-shadow:0 3px 12px rgba(220,38,38,.06);
+}
+.friction-icon { font-size:1.6rem; flex-shrink:0; }
+.friction-title { font-weight:700; color:#991b1b; font-size:14px; margin-bottom:6px; }
+.friction-desc { font-size:13px; color:#7f1d1d; line-height:1.75; }
+
+/* Stress environments — amber accent */
+.stress-list { display:flex; flex-direction:column; gap:10px; }
+.stress-item {
+  background: linear-gradient(135deg, #fffbeb 0%, #fff 100%);
+  border:1px solid #fcd34d; border-left:4px solid #d97706;
+  border-radius:14px; padding:16px 20px;
+  display:flex; align-items:flex-start; gap:14px;
+  box-shadow:0 2px 8px rgba(217,119,6,.08);
+}
+.stress-icon { font-size:1.4rem; flex-shrink:0; margin-top:1px; }
+.stress-text { font-size:13.5px; color:#78350f; line-height:1.7; }
+
+/* Org grid — enhanced fit badges */
+.org-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+@media(min-width:560px) { .org-grid { grid-template-columns:repeat(2,1fr); } }
+.org-card {
+  background:#fff; border:1px solid #dde3ef; border-radius:16px; padding:20px;
+  box-shadow:0 3px 12px rgba(0,0,0,.05);
+  transition:transform .2s, box-shadow .2s;
+}
+.org-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.09); }
+.org-compat { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
+.org-name { font-weight:700; font-size:14px; color:var(--ink-800); }
+.org-fit { font-family:var(--font-mono); font-size:9px; letter-spacing:1px; text-transform:uppercase; padding:4px 14px; border-radius:var(--r-full); border:1.5px solid; white-space:nowrap; flex-shrink:0; font-weight:600; }
+.org-desc { font-size:12.5px; color:var(--slate-600); line-height:1.65; }
+
+/* Radar */
+.radar-wrapper { max-width:400px; margin:0 auto; }
+
+/* Axis bars — enhanced */
+.axis-bar-item { margin-bottom:20px; }
+.axis-bar-item:last-child { margin-bottom:0; }
+.axis-bar-meta { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:7px; }
+.axis-bar-name { font-size:13.5px; font-weight:600; color:var(--ink-800); }
+.axis-bar-val { font-family:var(--font-mono); font-size:14px; font-weight:600; }
+.axis-bar-track { height:8px; background:#e8edf5; border-radius:var(--r-full); overflow:hidden; margin-bottom:5px; box-shadow:inset 0 1px 3px rgba(0,0,0,.08); }
+.axis-bar-fill { height:100%; border-radius:var(--r-full); width:0%; transition:width 1.2s var(--ease-out); }
+.axis-bar-poles { display:flex; justify-content:space-between; font-size:10px; color:var(--slate-500); font-family:var(--font-mono); }
+
+/* Comparison table */
+.comparison-table { width:100%; border-collapse:collapse; }
+.comparison-table th {
+  font-family:var(--font-mono); font-size:9px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--slate-500); text-align:left; padding:10px 12px; border-bottom:2px solid #e4e9f2;
+  background:#f8fafc;
+}
+.comparison-table th.right { text-align:right; }
+.comparison-table td { padding:12px; border-bottom:1px solid #edf0f7; font-size:13px; color:var(--ink-700); vertical-align:middle; }
+.comparison-table tr:hover td { background:#f8fafc; }
+.comparison-table tr:last-child td { border-bottom:none; }
+.comp-axis-name { font-weight:700; }
+.comp-you { font-family:var(--font-mono); font-weight:700; text-align:right; }
+.comp-avg { font-family:var(--font-mono); color:var(--slate-500); text-align:right; }
+.comp-bar-cell { width:140px; }
+.comp-bar-wrap { position:relative; height:8px; background:#e8edf5; border-radius:var(--r-full); overflow:hidden; box-shadow:inset 0 1px 3px rgba(0,0,0,.08); }
+.comp-bar-you { position:absolute; left:0; top:0; height:100%; border-radius:var(--r-full); transition:width 1.2s var(--ease-out); }
+.comp-bar-avg { position:absolute; left:0; top:0; height:100%; border-radius:var(--r-full); background:rgba(0,0,0,.12); }
+.comp-badge {
+  display:inline-flex; align-items:center; gap:4px;
+  font-family:var(--font-mono); font-size:8px; letter-spacing:1px;
+  text-transform:uppercase; padding:3px 9px; border-radius:var(--r-full); border:1.5px solid; font-weight:600;
+}
+
+/* Country gap cards — enhanced */
+.gap-cards { display:flex; flex-direction:column; gap:14px; }
+.gap-card {
+  background:#fff; border:1px solid #dde3ef; border-radius:16px;
+  padding:22px; box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+.gap-card-head { display:flex; align-items:center; gap:14px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #edf0f7; }
+.gap-country-flag { font-size:1.8rem; }
+.gap-country-route {
+  font-size:14px; font-weight:700; color:var(--ink-800);
+  display:flex; align-items:center; gap:8px;
+}
+.gap-arrow { color:var(--slate-400); font-size:14px; }
+.gap-items { display:flex; flex-direction:column; gap:10px; }
+.gap-item { display:flex; align-items:flex-start; gap:12px; font-size:13px; color:var(--ink-600); line-height:1.7; }
+.gap-item-dot {
+  width:22px; height:22px; border-radius:6px; background:#fef3c7; border:1px solid #fcd34d;
+  flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  font-size:11px; margin-top:1px;
+}
+.gap-item-main { font-weight:700; color:var(--ink-800); }
+
+/* Axis detail accordion */
+.axis-details { display:flex; flex-direction:column; gap:10px; }
+.axis-detail-card {
+  background:#fff; border:1px solid #dde3ef; border-radius:16px;
+  overflow:hidden; box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+.axis-detail-header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 22px; cursor:pointer;
+  transition:background .18s;
+}
+.axis-detail-header:hover { background:#f8fafc; }
+.axis-detail-left { display:flex; align-items:center; gap:14px; }
+.axis-detail-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+.axis-detail-name { font-weight:700; font-size:14px; color:var(--ink-800); }
+.axis-detail-score { font-family:var(--font-mono); font-size:15px; font-weight:700; }
+.axis-detail-chevron { font-size:10px; color:var(--slate-400); transition:transform .25s; }
+.axis-detail-card.open .axis-detail-chevron { transform:rotate(180deg); }
+.axis-detail-body { display:none; padding:0 22px 22px; border-top:1px solid #edf0f7; padding-top:18px; }
+.axis-detail-card.open .axis-detail-body { display:block; }
+.axis-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px; }
+@media(max-width:560px) { .axis-detail-grid { grid-template-columns:1fr; } }
+.axis-detail-sub { background:#f8fafc; border-radius:12px; padding:14px 16px; }
+.axis-detail-sub-lbl { font-family:var(--font-mono); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--slate-500); margin-bottom:8px; }
+.axis-detail-sub-tx { font-size:13px; color:var(--ink-600); line-height:1.75; }
+
+/* Tags */
+.tag-row { display:flex; flex-wrap:wrap; gap:10px; }
+.tag {
+  font-size:13px; padding:9px 20px; border-radius:var(--r-full); font-weight:600;
+  background:#fff; border:1.5px solid #dde3ef; color:var(--ink-700);
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+  transition:transform .15s, box-shadow .15s;
+}
+.tag:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.1); }
+.tag-career { border-color:#93c5fd; color:#1d4ed8; background:linear-gradient(135deg,#eff6ff,#dbeafe); }
+.tag-industry { border-color:#6ee7b7; color:#065f46; background:linear-gradient(135deg,#f0fdf4,#d1fae5); }
+.tag-country { border-color:#fcd34d; color:#78350f; background:linear-gradient(135deg,#fffbeb,#fef3c7); }
+.tag-workstyle { border-color:#c4b5fd; color:#5b21b6; background:linear-gradient(135deg,#f5f3ff,#ede9fe); font-size:12px; padding:7px 16px; }
+
+/* Risk bars */
+.risk-list { display:flex; flex-direction:column; gap:18px; }
+.risk-item {}
+.risk-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
+.risk-name { font-size:13.5px; font-weight:700; color:var(--ink-800); }
+.risk-label { font-family:var(--font-mono); font-size:9px; letter-spacing:1px; text-transform:uppercase; padding:4px 14px; border-radius:var(--r-full); font-weight:700; }
+.risk-bar-track { height:10px; background:#e8edf5; border-radius:var(--r-full); overflow:hidden; box-shadow:inset 0 1px 4px rgba(0,0,0,.1); }
+.risk-bar-fill { height:100%; border-radius:var(--r-full); width:0%; transition:width 1.4s var(--ease-out); }
+
+/* Dev themes — purple accent */
+.dev-list { display:flex; flex-direction:column; gap:14px; }
+.dev-item {
+  background:linear-gradient(135deg, #faf5ff 0%, #fff 60%);
+  border:1px solid #e9d5ff; border-left:4px solid #7c3aed;
+  border-radius:16px; padding:22px; display:flex; gap:18px;
+  box-shadow:0 3px 12px rgba(124,58,237,.08);
+  transition:transform .2s;
+}
+.dev-item:hover { transform:translateY(-2px); }
+.dev-num {
+  width:40px; height:40px; border-radius:12px;
+  background:linear-gradient(135deg, #7c3aed, #4f46e5); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:14px; font-weight:700; flex-shrink:0;
+  box-shadow:0 4px 12px rgba(124,58,237,.3);
+}
+.dev-theme { font-weight:800; font-size:14px; color:#5b21b6; margin-bottom:7px; }
+.dev-text { font-size:13.5px; color:var(--ink-600); line-height:1.8; }
+
+/* Actions — green accent */
+.action-list { display:flex; flex-direction:column; gap:12px; }
+.action-item {
+  background:linear-gradient(135deg, #f0fdf4 0%, #fff 60%);
+  border:1px solid #bbf7d0; border-left:4px solid #059669;
+  border-radius:16px; padding:20px 22px; display:flex; gap:16px; align-items:flex-start;
+  box-shadow:0 3px 12px rgba(5,150,105,.07);
+  transition:transform .2s;
+}
+.action-item:hover { transform:translateY(-2px); }
+.action-badge {
+  width:32px; height:32px; border-radius:10px;
+  background:linear-gradient(135deg, #059669, #047857); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:13px; font-weight:700; flex-shrink:0;
+  box-shadow:0 3px 10px rgba(5,150,105,.3);
+}
+.action-text { font-size:13.5px; color:var(--ink-700); line-height:1.8; }
+
+/* CTA */
+.r-cta { text-align:center; padding:32px 0; }
+.btn-retry {
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg, #1e1b4b, #1e3a5f);
+  color:#fff; font-family:var(--font-body);
+  font-size:14px; font-weight:600; padding:16px 40px; border-radius:var(--r-full);
+  transition:transform .2s, box-shadow .2s;
+  box-shadow:0 6px 24px rgba(30,27,75,.3);
+}
+.btn-retry:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(30,27,75,.4); }
+
+/* Credit */
+.r-credit {
+  border-top:1px solid #dde3ef; padding-top:32px; margin-top:20px; text-align:center;
+}
+.cr-logo { font-family:var(--font-display); font-size:1.15rem; font-weight:700; color:var(--ink-700); margin-bottom:12px; }
+.cr-body { font-size:11px; color:var(--slate-500); line-height:1.9; }
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+@media(max-width:480px) {
+  .stats-strip { grid-template-columns:1fr; gap:8px; }
+  .ans-lbl { font-size:7px; }
+  .q-num { font-size:5rem; }
+  .score-ring-row { gap:10px; }
+  .score-ring-val { width:74px; height:74px; font-size:1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+  SCREEN: INTRO
+============================================================ -->
+<div class="sc on" id="s-intro">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="intro-inner">
+    <div class="intro-badge au">Enterprise Assessment · v3.0</div>
+
+    <h1 class="intro-title au au1">
+      Global<br>
+      <span class="intro-title-accent">Readiness</span>
+    </h1>
+    <div class="intro-subtitle au au2">Cross-Cultural Management Assessment</div>
+    <div class="intro-subtitle au au2" style="letter-spacing:1px;font-style:normal;font-size:.8rem;color:rgba(255,255,255,.2);margin-top:4px;">異文化マネジメント適応診断</div>
+
+    <div class="intro-divider au au3">
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+      </div>
+    </div>
+
+    <p class="intro-desc au au3">
+      <strong>「文化摩擦」を可視化する、企業向けグローバル人材アセスメント。</strong><br>
+      どの環境で強みを発揮できるか、どのビジネス文化でリスクが生まれるか。<br>
+      行動ベースの30設問が、あなたのグローバル適応プロファイルを診断します。
+    </p>
+
+    <div class="target-strip au au4">
+      <span class="target-tag">海外赴任予定者</span>
+      <span class="target-tag">グローバル人材候補</span>
+      <span class="target-tag">海外営業</span>
+      <span class="target-tag">多国籍PM</span>
+      <span class="target-tag">外資系社員</span>
+      <span class="target-tag">企業人事</span>
+      <span class="target-tag">海外拠点管理職</span>
+    </div>
+
+    <div class="stats-strip au au5">
+      <div class="stat-card">
+        <div class="stat-val">34</div>
+        <div class="stat-lbl">行動シナリオ設問</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">8</div>
+        <div class="stat-lbl">文化軸分析</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">15<span style="font-size:1.1rem">min</span></div>
+        <div class="stat-lbl">所要時間</div>
+      </div>
+    </div>
+
+    <div class="cta-row au au6">
+      <button class="btn-primary" onclick="App.start()">
+        診断をはじめる
+        <svg viewBox="0 0 16 16" fill="none" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div style="font-size:11px;color:var(--t3);font-family:var(--font-mono);letter-spacing:.5px;">
+        正解はありません — 行動傾向の測定です
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap au au6">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">Communicating <span>コミュニケーション</span></span>
+      <span class="ticker-item">Evaluating <span>フィードバック</span></span>
+      <span class="ticker-item">Leading <span>リーダーシップ</span></span>
+      <span class="ticker-item">Deciding <span>意思決定</span></span>
+      <span class="ticker-item">Trusting <span>信頼構築</span></span>
+      <span class="ticker-item">Disagreeing <span>異議・対立</span></span>
+      <span class="ticker-item">Scheduling <span>計画管理</span></span>
+      <span class="ticker-item">Adapting <span>異文化適応</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Communicating <span>コミュニケーション</span></span>
+      <span class="ticker-item">Evaluating <span>フィードバック</span></span>
+      <span class="ticker-item">Leading <span>リーダーシップ</span></span>
+      <span class="ticker-item">Deciding <span>意思決定</span></span>
+      <span class="ticker-item">Trusting <span>信頼構築</span></span>
+      <span class="ticker-item">Disagreeing <span>異議・対立</span></span>
+      <span class="ticker-item">Scheduling <span>計画管理</span></span>
+      <span class="ticker-item">Adapting <span>異文化適応</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  SCREEN: QUESTION
+============================================================ -->
+<div class="sc" id="s-q">
+  <!-- Fixed top bar -->
+  <div class="q-bar">
+    <div class="q-bar-inner">
+      <div class="q-bar-top">
+        <span class="axis-pill" id="axisPill"></span>
+        <span class="q-counter" id="qCounter">1 / 34</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </div>
+
+  <!-- Question body -->
+  <div class="q-body">
+    <div class="q-num" id="qNum">01</div>
+    <div class="q-axis-tag" id="qAxisTag"></div>
+
+    <!-- Scenario card (mini case) -->
+    <div class="q-scenario" id="qScenario" style="display:none">
+      <div class="q-scenario-label">📋 シナリオ</div>
+      <div id="qScenarioText"></div>
+    </div>
+
+    <!-- Question text -->
+    <div class="q-text" id="qText"></div>
+
+    <!-- Scene annotation -->
+    <div class="q-scene-note" id="qSceneNote" style="display:none">
+      <span class="scene-label">💡 想定シーン</span>
+      <span id="qSceneNoteText"></span>
+      <span class="scene-party" id="qSceneParty" style="display:none"></span>
+    </div>
+
+    <!-- Hint -->
+    <div class="q-hint" id="qHint"></div>
+
+    <!-- Scale labels -->
+    <div class="scale-labels">
+      <span>ほとんど取らない</span>
+      <span>非常によく取る</span>
+    </div>
+
+    <!-- Answer buttons -->
+    <div class="ans-row">
+      <button class="ans-btn" onclick="App.pick(1)">
+        <span class="ans-num">1</span>
+        <span class="ans-lbl">ほとんど<br>取らない<br>行動</span>
+      </button>
+      <button class="ans-btn" onclick="App.pick(2)">
+        <span class="ans-num">2</span>
+        <span class="ans-lbl">あまり<br>多くない<br>行動</span>
+      </button>
+      <button class="ans-btn" onclick="App.pick(3)">
+        <span class="ans-num">3</span>
+        <span class="ans-lbl">状況に<br>よって<br>変わる</span>
+      </button>
+      <button class="ans-btn" onclick="App.pick(4)">
+        <span class="ans-num">4</span>
+        <span class="ans-lbl">比較的<br>よく取る<br>行動</span>
+      </button>
+      <button class="ans-btn" onclick="App.pick(5)">
+        <span class="ans-num">5</span>
+        <span class="ans-lbl">非常に<br>よく取る<br>行動</span>
+      </button>
+    </div>
+
+    <!-- Tradeoff note -->
+    <div class="q-tradeoff" id="qTradeoff" style="display:none">
+      ⚖️ <span id="qTradeoffText"></span>
+    </div>
+
+    <!-- Navigation -->
+    <div class="q-nav">
+      <button class="btn-ghost" id="btnBack" onclick="App.prev()" style="visibility:hidden">
+        <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        戻る
+      </button>
+      <button class="btn-next" id="btnNext" onclick="App.next()">
+        次の設問
+        <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  SCREEN: MIDPOINT
+============================================================ -->
+<div class="sc" id="s-mid">
+  <div class="mid-inner">
+    <div class="mid-icon">🌐</div>
+    <div class="mid-title">折り返し地点</div>
+    <p class="mid-body">前半15問でのあなたの回答から、コミュニケーション・フィードバック・リーダーシップの傾向が明確になっています。後半は<strong>意思決定・信頼構築・文化適応力</strong>という、グローバル人材の核心部分を測定します。</p>
+    <div class="mid-insight-card">
+      <div class="mid-insight-ey">⚡ Midpoint Insight</div>
+      <div class="mid-insight-tx" id="midTx">前半の回答分析中...</div>
+    </div>
+    <button class="btn-primary" onclick="App.continueMid()">
+      後半に進む
+      <svg viewBox="0 0 16 16" fill="none" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+  SCREEN: LOADING
+============================================================ -->
+<div class="sc" id="s-load">
+  <div class="load-inner">
+    <div class="spinner">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+    </div>
+    <div class="load-title">分析中...</div>
+    <p class="load-sub">8軸スコア・比較分析を算出しています</p>
+    <div class="load-steps" id="loadSteps">
+      <div class="load-step" id="ls0"><div class="step-dot"><span class="step-check">✓</span></div><span>行動ベーススコアの算出</span></div>
+      <div class="load-step" id="ls1"><div class="step-dot"><span class="step-check">✓</span></div><span>文化軸プロファイリング（8軸）</span></div>
+      <div class="load-step" id="ls2"><div class="step-dot"><span class="step-check">✓</span></div><span>日本人平均データとの比較</span></div>
+      <div class="load-step" id="ls3"><div class="step-dot"><span class="step-check">✓</span></div><span>国別カルチャーギャップ分析</span></div>
+      <div class="load-step" id="ls4"><div class="step-dot"><span class="step-check">✓</span></div><span>摩擦リスク・組織適性レポート生成</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  SCREEN: RESULT
+============================================================ -->
+<div class="sc" id="s-result">
+  <!-- Hero -->
+  <div class="r-hero">
+    <div class="r-hero-inner">
+
+      <!-- Layer 0: meta eyebrow -->
+      <div class="r-meta-row au">
+        <span class="eyebrow" style="font-size:9px;">Global Readiness Profile</span>
+        <span class="r-level-badge" id="rLevelBadge"></span>
+      </div>
+
+      <!-- Layer 1: Type identity -->
+      <div class="r-type-name au au1" id="rTypeName"></div>
+      <div class="r-tagline au au2" id="rTagline"></div>
+
+      <!-- Layer 2: KPI block — primary score + 2 secondaries -->
+      <div class="hero-kpi-block au au3">
+
+        <!-- PRIMARY: total score -->
+        <div class="hero-score-primary">
+          <div class="hero-score-eyebrow">総合スコア</div>
+          <div class="hero-score-num" id="heroOverall">—<span class="hero-score-unit">%</span></div>
+          <div class="hero-score-sublabel">Global Readiness Index</div>
+        </div>
+
+        <!-- SECONDARY: 2 metric cards -->
+        <div class="hero-metrics-row">
+          <div class="hero-metric-card accent-adapt">
+            <span class="hero-metric-label">異文化適応力</span>
+            <div class="hero-metric-value" id="heroAdapt">—<span class="unit">%</span></div>
+            <div class="hero-metric-sub">Cultural Adaptability</div>
+          </div>
+          <div class="hero-metric-card accent-top">
+            <span class="hero-metric-label">最高スコア軸</span>
+            <div class="hero-metric-value" id="heroTopScore">—<span class="unit">%</span></div>
+            <div class="hero-metric-sub" id="heroTopAxis">—</div>
+          </div>
+        </div>
+
+      </div><!-- /.hero-kpi-block -->
+
+      <!-- Layer 3: sub-attrs — quiet tags -->
+      <div class="sub-attrs au au4" id="rSubAttrs"></div>
+
+      <!-- legacy element hidden but kept for JS compat -->
+      <div class="score-ring-row" id="rScoreRings" style="display:none"></div>
+
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="r-body">
+
+    <!-- 1. Radar Chart -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#eff6ff;">📡</div>
+        <div class="sec-label-text">Radar Analysis — 8-Axis Profile</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="r-card">
+        <div class="radar-wrapper"><canvas id="radarChart" width="400" height="400"></canvas></div>
+      </div>
+    </div>
+
+    <!-- 2. Axis scores -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#f0fdf4;">📊</div>
+        <div class="sec-label-text">8-Axis Scores</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="r-card"><div class="axis-bars" id="axisBars"></div></div>
+    </div>
+
+    <!-- 3. You vs Japan Average -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#faf5ff;">⚖️</div>
+        <div class="sec-label-text">あなた vs 日本人平均</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="r-card" style="overflow-x:auto;">
+        <table class="comparison-table" id="compTable">
+          <thead>
+            <tr>
+              <th>軸</th>
+              <th class="right">あなた</th>
+              <th class="right">日本平均</th>
+              <th>比較</th>
+              <th>差分</th>
+            </tr>
+          </thead>
+          <tbody id="compTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4. Assessment Summary -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#f5f3ff;">🧠</div>
+        <div class="sec-label-text">Assessment Summary</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="summary-block"><div class="summary-text" id="summaryText"></div></div>
+    </div>
+
+    <!-- 5. Strengths & Challenges -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#f0fdf4;">✅</div>
+        <div class="sec-label-text">Strengths — グローバル強み</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="items-grid" id="strengthsGrid"></div>
+    </div>
+    <div class="r-section" style="margin-top:20px;">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#fff1f2;">🎯</div>
+        <div class="sec-label-text">Development Areas — 課題領域</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="items-grid" id="challengesGrid"></div>
+    </div>
+
+    <!-- 6. Cultural Friction Forecast -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#fff1f2;">⚡</div>
+        <div class="sec-label-text">Cultural Friction Forecast — 摩擦リスク</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="friction-list" id="frictionList"></div>
+    </div>
+
+    <!-- 7. Stress Environments -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#fffbeb;">🔥</div>
+        <div class="sec-label-text">Stress Environments — ストレスを生む環境</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="r-card"><div class="stress-list" id="stressList"></div></div>
+    </div>
+
+    <!-- 8. Org Culture Fit -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#eff6ff;">🏢</div>
+        <div class="sec-label-text">Organization Culture Fit — 組織文化適性</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="org-grid" id="orgGrid"></div>
+    </div>
+
+    <!-- 9. Country Gap Analysis -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#fffbeb;">🌏</div>
+        <div class="sec-label-text">Japan → 赴任先 カルチャーギャップ</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="gap-cards" id="gapCards"></div>
+    </div>
+
+    <!-- 10. Axis Detail Analysis -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#f0f9ff;">🔬</div>
+        <div class="sec-label-text">Axis-by-Axis Analysis</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="axis-details" id="axisDetails"></div>
+    </div>
+
+    <!-- 11. Business Style Fit -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#faf5ff;">💼</div>
+        <div class="sec-label-text">Business Style Fit — 業務スタイル適性</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="tag-row" id="workstyleTags"></div>
+    </div>
+
+    <!-- 12. Cross-Cultural Career Fit -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#eff6ff;">🚀</div>
+        <div class="sec-label-text">Cross-Cultural Career Fit</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="tag-row" id="careerTags"></div>
+    </div>
+
+    <!-- 13. Industry Compatibility -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#f0fdf4;">🏭</div>
+        <div class="sec-label-text">Industry Compatibility</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="tag-row" id="industryTags"></div>
+    </div>
+
+    <!-- 14. Country Compatibility -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#fffbeb;">🗺️</div>
+        <div class="sec-label-text">Country & Region Compatibility — なぜその国と合うか</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div id="countryCards"></div>
+    </div>
+
+    <!-- 15. Overseas Assignment Risk -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#fff1f2;">⚠️</div>
+        <div class="sec-label-text">Overseas Assignment Risk Profile</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="r-card"><div class="risk-list" id="riskList"></div></div>
+    </div>
+
+    <!-- 16. Development Themes -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#faf5ff;">📈</div>
+        <div class="sec-label-text">Recommended Development Themes</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="dev-list" id="devList"></div>
+    </div>
+
+    <!-- 17. Action Plan -->
+    <div class="r-section">
+      <div class="sec-label">
+        <div class="sec-label-icon" style="background:#f0fdf4;">✅</div>
+        <div class="sec-label-text">Action Plan — 実践3ステップ</div>
+        <div class="sec-label-line"></div>
+      </div>
+      <div class="action-list" id="actionList"></div>
+    </div>
+
+    <!-- Retry -->
+    <div class="r-cta">
+      <button class="btn-retry" onclick="App.reset()">
+        <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M2 8a6 6 0 1 0 1.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2 4v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        もう一度診断する
+      </button>
+    </div>
+
+    <!-- Credit -->
+    <div class="r-credit">
+      <div class="cr-logo">Global Readiness Assessment v3.0</div>
+      <div class="cr-body">
+        © Kotaro Imamura / 今村孝太郎 All Rights Reserved.<br>
+        Developed & Designed by Kotaro Imamura<br>
+        Global Education Consultant / Cross-Cultural Strategy Designer<br><br>
+        本診断の設問設計・スコアリングロジック・タイプ分類はすべて知的財産として保護されています。<br>
+        無断転載・無断商用利用・ロジック複製を禁じます。<br>
+        Based on Erin Meyer's <em>The Culture Map</em> · Hofstede's Cultural Dimensions · CQ Framework
+      </div>
+    </div>
+
+  </div><!-- /.r-body -->
+</div><!-- /#s-result -->
+
+<script>
+/* ================================================================
+   Global Readiness Assessment v3.0 — Application Logic
+   © Kotaro Imamura / 今村孝太郎
+   
+   ARCHITECTURE:
+   1. AXIS_CONFIG — 8文化軸の定義
+   2. QUESTIONS   — 30問（実務シナリオ型・行動ベース）
+   3. TYPES       — 6タイプ定義（ストレス環境・国別理由・組織文化含む）
+   4. JP_AVERAGES — 日本人平均スコア（比較用）
+   5. CULTURE_GAPS — 国別カルチャーギャップデータ
+   6. AXIS_DETAILS — 軸別分析コンテンツ
+================================================================ */
+(function() {
+'use strict';
+
+/* ================================================================
+   1. AXIS CONFIGURATION
+================================================================ */
+var AXES = ['Communicating','Evaluating','Leading','Deciding','Trusting','Disagreeing','Scheduling','Adapting'];
+
+var AXIS_CONFIG = {
+  Communicating: {
+    jp: 'コミュニケーション',
+    poles: ['High Context（間接的）', 'Low Context（直接的）'],
+    color: '#2563eb',
+    pill_bg: '#dbeafe', pill_color: '#1e40af', pill_border: '#93c5fd'
+  },
+  Evaluating: {
+    jp: 'フィードバック',
+    poles: ['間接的評価', '直接的評価'],
+    color: '#7c3aed',
+    pill_bg: '#ede9fe', pill_color: '#5b21b6', pill_border: '#c4b5fd'
+  },
+  Leading: {
+    jp: 'リーダーシップ',
+    poles: ['階層型（Hierarchical）', 'フラット型（Egalitarian）'],
+    color: '#0891b2',
+    pill_bg: '#cffafe', pill_color: '#164e63', pill_border: '#67e8f9'
+  },
+  Deciding: {
+    jp: '意思決定',
+    poles: ['コンセンサス型', 'トップダウン型'],
+    color: '#d97706',
+    pill_bg: '#fef3c7', pill_color: '#92400e', pill_border: '#fcd34d'
+  },
+  Trusting: {
+    jp: '信頼構築',
+    poles: ['関係型（Relationship）', 'タスク型（Task）'],
+    color: '#be185d',
+    pill_bg: '#fce7f3', pill_color: '#9d174d', pill_border: '#f9a8d4'
+  },
+  Disagreeing: {
+    jp: '異議・対立',
+    poles: ['対立回避', '建設的対立容認'],
+    color: '#dc2626',
+    pill_bg: '#fee2e2', pill_color: '#991b1b', pill_border: '#fca5a5'
+  },
+  Scheduling: {
+    jp: '計画管理',
+    poles: ['柔軟・流動型', '厳密計画型'],
+    color: '#059669',
+    pill_bg: '#d1fae5', pill_color: '#065f46', pill_border: '#6ee7b7'
+  },
+  Adapting: {
+    jp: '異文化適応',
+    poles: ['文化固定型', '高適応・文化切替型'],
+    color: '#1d4ed8',
+    pill_bg: '#eff6ff', pill_color: '#1e3a8a', pill_border: '#bfdbfe'
+  }
+};
+
+/* ================================================================
+   2. QUESTIONS — 30問（実務シナリオ型・行動ベース）
+   
+   各問に：
+   - scenario: ミニケース（状況設定）
+   - text: 実際の行動を問う質問
+   - scene: 想定シーン注釈
+   - party: 対象相手
+   - tradeoff: トレードオフの明示（理想回答防止）
+   - reverse: 逆スコアフラグ
+================================================================ */
+var QUESTIONS = [
+
+  /* ============ COMMUNICATING × 4 ============ */
+  {
+    axis: 'Communicating',
+    scenario: 'アメリカ本社のチームに新しい提案を送るとき、日本側は「まず背景と経緯をしっかり説明してから結論を伝えたい」と考えている。',
+    text: 'あなたはこの状況で、結論を最初の1〜2文で明示した上で補足説明を続ける形式（Bottom-Line-Up-Front）でメールを書く。',
+    scene: '海外メンバーへのメール・プレゼン',
+    party: 'アメリカ本社チーム',
+    hint: '「背景優先 vs 結論優先」のコミュニケーションスタイル差を測定',
+    tradeoff: '結論先行は欧米では評価されるが、社内説明・文脈重視の場面では適さないこともある',
+    reverse: false
+  },
+  {
+    axis: 'Communicating',
+    scenario: '多国籍チームのオンライン会議で、インド人メンバーが何度も「Yes, yes」と相槌を打っている。しかし実際に進めてみると、合意していなかったことが判明した。',
+    text: 'あなたはこのような状況で、「Yesは同意ではないかもしれない」と解釈し、確認のために追加の質問を別途設ける。',
+    scene: 'インド・東南アジアメンバーとのオンライン会議',
+    party: '多国籍チームメンバー',
+    hint: '言語・文化的サインの読み取り能力（High Context読解）',
+    tradeoff: '確認コストはかかるが、思い込みによる手戻りを防ぐ。スピード優先の文化圏では過剰とも見られる',
+    reverse: false
+  },
+  {
+    axis: 'Communicating',
+    scenario: '海外クライアントとの商談後、日本側の担当者は「曖昧なまま終わったが、お互い了解しているはず」と感じている。',
+    text: 'あなたは商談後のフォローアップメールで、合意事項・未合意事項・次のアクションを明文化して送る。',
+    scene: '海外クライアントとの商談',
+    party: '海外クライアント',
+    hint: '「間接的了解 vs 明示的合意」のどちらに行動として動くか',
+    tradeoff: '明文化はトラブル防止になるが、信頼関係が壊れると思う文化圏もある',
+    reverse: false
+  },
+  {
+    axis: 'Communicating',
+    scenario: '多国籍チームの会議で、議題とは関係のない雑談が15分続いている。あなたはアジェンダの半分しか終わっていないことが気になっている。',
+    text: 'あなたはこの状況でも、雑談に参加しながら相手との関係構築の場として活用する。',
+    scene: 'ラテン系・中東系メンバーとの会議',
+    party: '多国籍チームメンバー',
+    hint: '「タスク優先 vs 関係構築優先」の行動選択',
+    tradeoff: '雑談参加は関係型文化では投資。タスク型文化の相手には非効率に見える',
+    reverse: false
+  },
+
+  /* ============ EVALUATING × 4 ============ */
+  {
+    axis: 'Evaluating',
+    scenario: '海外の直属部下（ドイツ人）が作成したレポートに重大な誤りがあった。来週の役員会議で使う資料だ。',
+    text: 'あなたはその部下に対して、問題点を具体的に指摘し、修正すべき箇所を明確に伝える（問題を曖昧にしない）。',
+    scene: '部下へのフィードバック面談',
+    party: '海外直属部下（ドイツ人）',
+    hint: '「直接的な指摘 vs 遠回しな改善依頼」のどちらを取るか',
+    tradeoff: '直接指摘はドイツ・欧米では評価される。日本・アジア圏の部下には関係を損なうリスクも',
+    reverse: false
+  },
+  {
+    axis: 'Evaluating',
+    scenario: '外資系クライアントのマネージャーから「あなたのプレゼンは論点が散漫で説得力に欠ける」と、会議の場でハッキリ指摘された。',
+    text: 'あなたはこの場で防衛的にならず、「具体的にどの部分を改善すればいいか」を質問して前向きに受け取る。',
+    scene: '外資系クライアントとの対面会議',
+    party: '外資系クライアントのマネージャー',
+    hint: '直接フィードバックへの受容力と心理的安全性',
+    tradeoff: '前向きに受け取れることは成長速度を上げるが、部下・同僚への配慮が必要な場面もある',
+    reverse: false
+  },
+  {
+    axis: 'Evaluating',
+    scenario: '多国籍チームのプロジェクトで、あなた自身が担当部分の遅れを出してしまった。チームの一員としてどう動くか。',
+    text: 'あなたは遅れを自分から明確に報告し、影響範囲と対策を示す（隠さず、遠回しにもしない）。',
+    scene: '多国籍プロジェクトチーム内の報告',
+    party: '多国籍チームメンバー・上司',
+    hint: '問題発生時の透明な報告行動',
+    tradeoff: '透明な報告は欧米では信頼を高める。日本文化では「面子」を守ることを重視する傾向もある',
+    reverse: false
+  },
+  {
+    axis: 'Evaluating',
+    scenario: '韓国人の部下が成果を出したとき、上司として率直に褒めるか、それとも「次の課題」を先に伝えるかで悩んでいる。',
+    text: 'あなたはまず具体的な成果を明確に褒め、その後に改善点を伝える（Positive-Constructiveの順）。',
+    scene: '部下への評価フィードバック',
+    party: 'アジア系部下（韓国人）',
+    hint: 'フィードバックの順序と文化的配慮',
+    tradeoff: 'ポジティブ先行は受け入れやすいが、ドイツ・イスラエルなど直接文化圏では「本題を先に」が好まれる',
+    reverse: false
+  },
+
+  /* ============ LEADING × 4 ============ */
+  {
+    axis: 'Leading',
+    scenario: 'あなたはグローバルプロジェクトのリーダーとして、経験も役職も自分より上の外国人メンバーに対してタスクを割り振り、締め切りを設定しなければならない。',
+    text: 'あなたはその場で明確に「この部分をXさんに担当いただき、○日までにお願いします」とリクエストする。',
+    scene: 'グローバルプロジェクトのキックオフ会議',
+    party: '年上・役職上の外国人メンバー',
+    hint: '上位者への権限行使・役割明確化行動',
+    tradeoff: '明確な役割設定は欧米では当然。年功序列文化圏では「失礼」と受け取られる可能性も',
+    reverse: false
+  },
+  {
+    axis: 'Leading',
+    scenario: '北欧系のチームに赴任したら、メンバーが上司の指示を待たずに自分で判断して動き、会議でも上司に対して平気で反論する文化だった。',
+    text: 'あなたはこのフラットな文化に対して、指示を出す代わりに「どう思う？」と意見を積極的に引き出すスタイルに切り替える。',
+    scene: '北欧・欧米のフラット組織への赴任',
+    party: '部下・チームメンバー（北欧系）',
+    hint: '階層型からフラット型リーダーシップへの実際の行動変容',
+    tradeoff: '民主的リーダーは北欧では必須。中東・アジア圏では「決断力がない」と見られるリスク',
+    reverse: false
+  },
+  {
+    axis: 'Leading',
+    scenario: '多国籍チームのミーティングで、リーダーが出した方針に対してあなたは明確な問題点を認識している。',
+    text: 'あなたはその場でリーダーに「この点についてはXXXという懸念があります」と率直に伝える。',
+    scene: '多国籍チームの方針決定会議',
+    party: 'チームリーダー（外国人）',
+    hint: '上司・リーダーへの直接的な意見表明行動',
+    tradeoff: '異議を伝えることは欧米では「貢献」と見なされる。アジア圏では「空気を読まない」と見られることも',
+    reverse: false
+  },
+  {
+    axis: 'Leading',
+    scenario: '海外拠点に赴任して、現地スタッフが自分の判断で小さな変更を加えて進めていることがわかった。事前報告はなかった。',
+    text: 'あなたはまず「どういう判断でそうしたか」を聞き、結果が良ければ自律的な行動を評価する。',
+    scene: '現地スタッフのマネジメント',
+    party: '現地採用スタッフ',
+    hint: '自律性への許容度・マイクロマネジメント傾向',
+    tradeoff: '自律を尊重すると欧米型組織では信頼につながる。品質管理・責任明確化が必要な場面では曖昧さを生む',
+    reverse: false
+  },
+
+  /* ============ DECIDING × 4 ============ */
+  {
+    axis: 'Deciding',
+    scenario: 'アメリカ本社との合同プロジェクトで、本社側が「今週中に方針を決めて動いてほしい」と要求している。しかし日本側はまだ社内の全員の合意が取れていない状態だ。',
+    text: 'あなたはこの状況で、社内合意を待たず、現時点での最善案を本社に伝えて先に動かすことを選ぶ。',
+    scene: 'アメリカ本社との方針合意',
+    party: 'アメリカ本社・日本サイドの上司',
+    hint: '「スピード優先 vs 全員合意」のどちらを行動として選ぶか',
+    tradeoff: 'スピード優先は欧米では評価されるが、社内の合意形成を飛ばすと後で大きなコストになることも',
+    reverse: false
+  },
+  {
+    axis: 'Deciding',
+    scenario: '3ヶ月かけて合意した戦略に対して、競合の動きで状況が大きく変わった。新しいデータでは方針変更が合理的だ。',
+    text: 'あなたはチームに対して「状況が変わったので方針を修正したい」と提案し、意思決定を覆すことをいとわない。',
+    scene: '戦略の見直し・方針転換の議論',
+    party: 'プロジェクトチーム全体',
+    hint: '決定の可逆性への行動傾向',
+    tradeoff: '柔軟な方針転換はアジャイル型組織では評価されるが、「なぜ前の議論が無駄だったのか」と感じるメンバーも出る',
+    reverse: false
+  },
+  {
+    axis: 'Deciding',
+    scenario: '中国の現地法人では、現地トップが決めたことはそのまま実施される文化だ。日本本社側の意見は「参考」程度にしか扱われない。',
+    text: 'あなたはこのトップダウン文化の中でも、自分の意見を有効活用できるよう、決裁者との個別関係構築を先に進める。',
+    scene: '中国現地法人でのマネジメント',
+    party: '現地トップ・現地スタッフ',
+    hint: 'トップダウン文化での影響力行使の方法論',
+    tradeoff: 'キーパーソンとの個別関係構築は効果的だが、透明性に欠けると組織内の不信感を生む場合も',
+    reverse: false
+  },
+  {
+    axis: 'Deciding',
+    scenario: 'グローバル会議で、あなたの提案に対して参加者全員が沈黙している。欧米型の会議では「沈黙＝同意」ではない場面も多い。',
+    text: 'あなたは沈黙を「合意のサイン」と受け取らず、「反対意見があれば聞かせてほしい」と明示的に確認する。',
+    scene: 'グローバルチームの意思決定会議',
+    party: '多国籍チームメンバー',
+    hint: '沈黙の文化的解釈と能動的確認行動',
+    tradeoff: '確認は透明性を高めるが、日本人参加者には「圧力をかけている」と感じられることもある',
+    reverse: false
+  },
+
+  /* ============ TRUSTING × 4 ============ */
+  {
+    axis: 'Trusting',
+    scenario: '初対面のアメリカ人パートナーとの初回商談で、相手は関係構築の雑談をほとんどせず、すぐにビジネスの核心に入ってきた。',
+    text: 'あなたはこの状況で違和感を覚えながらも、相手のペースに合わせてビジネス本題の議論に入る。',
+    scene: 'アメリカ人パートナーとの初回商談',
+    party: '初対面のアメリカ人ビジネスパートナー',
+    hint: 'タスク型信頼（Task-based Trust）への適応行動',
+    tradeoff: 'タスク型適応はアメリカ・北欧では効果的。中東・南欧では「人間性が見えない」と警戒される',
+    reverse: false
+  },
+  {
+    axis: 'Trusting',
+    scenario: 'インドの現地パートナーから「今週末、家族とのディナーに来ないか」と誘われた。業務とは直接関係のない時間だ。',
+    text: 'あなたはこの誘いをビジネス関係への重要な投資として捉え、積極的に参加する。',
+    scene: 'インド・中東系パートナーとの関係構築',
+    party: 'インド人ビジネスパートナー',
+    hint: '関係型信頼構築（Relationship-based Trust）への行動',
+    tradeoff: '個人的な関係への投資はアジア・中東では信頼の基盤になるが、プライベートと仕事の境界が曖昧になる点も',
+    reverse: false
+  },
+  {
+    axis: 'Trusting',
+    scenario: '多国籍チームに新しいメンバーが加入した。まだ成果を出していないが、重要な業務を任せるか検討している。',
+    text: 'あなたは最初から一定の裁量を与えて任せ、問題があればフォローするスタイルを取る。',
+    scene: '新規メンバーへの業務委任',
+    party: '新しいチームメンバー（外国人）',
+    hint: '初期の信頼付与行動（Early Trust Extension）',
+    tradeoff: '早期委任は相手の自律性を尊重するが、成果未確認の状態での委任はリスク管理の観点から問題が生じる場合も',
+    reverse: false
+  },
+  {
+    axis: 'Trusting',
+    scenario: 'ブラジルのパートナー企業との商談が進んでいるが、相手は毎回会議の前後に30分以上の雑談・関係構築に時間を使う。',
+    text: 'あなたはこの「無駄に見える時間」を、長期的な信頼構築への必要投資として受け入れる。',
+    scene: 'ラテン系パートナーとの継続的商談',
+    party: 'ブラジル人ビジネスパートナー',
+    hint: '関係型文化でのビジネス前の「準備時間」への価値認識',
+    tradeoff: '関係投資は長期的に大きなリターンをもたらすが、タスク効率を重視するマネジャーからは批判されることも',
+    reverse: false
+  },
+
+  /* ============ DISAGREEING × 4 ============ */
+  {
+    axis: 'Disagreeing',
+    scenario: '多国籍プロジェクトの会議で、フランス人メンバーが提案した方向性に対して、あなたは明確な問題点があると認識している。他のメンバーも聞いている。',
+    text: 'あなたはその場で「その方向には懸念がある。理由はXXXだ」と全員の前で明確に異議を唱える。',
+    scene: '多国籍チームの戦略決定会議',
+    party: 'フランス人チームメンバー（全員の前）',
+    hint: '公開の場での建設的対立行動',
+    tradeoff: '直接異議はフランス・イスラエルでは「頭の良さ」の表れ。日本・東南アジアでは「場の雰囲気を壊す行為」に見える',
+    reverse: false
+  },
+  {
+    axis: 'Disagreeing',
+    scenario: 'グローバル会議で、イスラエル人メンバーたちが激しく言い合っている。声が大きく、割り込み発言も多い。あなたはこの雰囲気に不快感を覚えている。',
+    text: 'あなたはこの激しい議論を「敵意や感情的対立ではなく、知的な問題解決プロセスだ」と再解釈して関与する。',
+    scene: '欧米・中東系チームの激論会議',
+    party: '多国籍チームメンバー（イスラエル人中心）',
+    hint: '対立場面の文化的再解釈と感情的耐性',
+    tradeoff: '激論を知的プロセスと見なすことは適応力を高めるが、本当に有害な対立を見逃すリスクも',
+    reverse: false
+  },
+  {
+    axis: 'Disagreeing',
+    scenario: '長い議論の末に、あなたの意見が否定されて別の案が採用された。あなたは内心、その決定に納得していない。',
+    text: 'あなたは「決定は尊重するが、懸念は記録に残しておきたい」と伝えた上で、チームの決定に従って動く。',
+    scene: '意思決定後のフォローアップ',
+    party: 'チームリーダー・チーム全体',
+    hint: '対立後の建設的コミットメント行動',
+    tradeoff: '懸念を記録しながら従う行動は責任の所在を明確にする。一方「決定に異議あり」として見られる文化もある',
+    reverse: false
+  },
+  {
+    axis: 'Disagreeing',
+    scenario: '日本本社と海外子会社の間で方針の相違があり、あなたは板挟みになっている。どちらかが明らかに間違っていると感じている。',
+    text: 'あなたはその不一致を曖昧にせず、両者が揃う場でテーブルに乗せて議論を促す。',
+    scene: '本社・海外子会社間の方針摩擦',
+    party: '日本本社と海外子会社の双方',
+    hint: '板挟み状況での対立顕在化行動',
+    tradeoff: '問題を顕在化すると解決につながるが、関係者を傷つけ、自分の立場が悪化するリスクも伴う',
+    reverse: false
+  },
+
+  /* ============ SCHEDULING × 4 ============ */
+  {
+    axis: 'Scheduling',
+    scenario: '中東のパートナーが約束の会議時間に25分遅れて会議室に入ってきた。謝罪はなく、普通の顔をしている。',
+    text: 'あなたはこの状況で怒りや不信感を持たず、相手の時間文化の違いとして処理し、通常通り会議を進める。',
+    scene: '中東・ラテン系パートナーとのミーティング',
+    party: '中東系ビジネスパートナー',
+    hint: '時間感覚の文化差への許容行動',
+    tradeoff: '文化差として受容することは摩擦を防ぐが、繰り返されると組織の時間管理が崩れるリスクも',
+    reverse: false
+  },
+  {
+    axis: 'Scheduling',
+    scenario: '海外プロジェクトで、3ヶ月後の納期に向けた詳細な週次マイルストーンを設定するよう求められた。',
+    text: 'あなたはこの詳細計画を、プロジェクト管理の基盤として積極的に作成し、チーム全員に共有する。',
+    scene: '多国籍プロジェクトの計画立案',
+    party: 'プロジェクトチーム全体',
+    hint: '詳細計画作成への積極性（厳密計画志向）',
+    tradeoff: '詳細計画はドイツ・日本では評価されるが、ブラジル・インドでは「計画通りにいかない」という前提で動く文化もある',
+    reverse: false
+  },
+  {
+    axis: 'Scheduling',
+    scenario: '海外クライアントから急な要件変更が入り、既存の全スケジュールを大幅に組み直す必要が生じた。チームは混乱している。',
+    text: 'あなたはこの変更に対して、まず優先事項を再整理し、新しいスケジュールを速やかに構築してチームを安定させる。',
+    scene: '急な計画変更への対応',
+    party: 'チームメンバー・海外クライアント',
+    hint: '計画変更への適応スピードと行動パターン',
+    tradeoff: '素早い適応は変化の激しい環境では強みだが、慎重な検討なしの対応はリスクを見落とす可能性も',
+    reverse: false
+  },
+  {
+    axis: 'Scheduling',
+    scenario: 'ドイツのパートナーから「会議のアジェンダを前日までに送ってほしい」と言われた。あなたは普段アジェンダなしで会議に入ることが多い。',
+    text: 'あなたはドイツ式の事前準備要求に対して、毎回アジェンダを前日に送る習慣を身につける行動を取る。',
+    scene: 'ドイツ・スイス系パートナーとの定例会議',
+    party: 'ドイツ人ビジネスパートナー',
+    hint: '相手の計画文化への適応行動',
+    tradeoff: '事前準備は計画型文化では信頼の証。即興型文化では「硬直している」と見られることも',
+    reverse: false
+  },
+
+  /* ============ ADAPTING × 6 ============ */
+  {
+    axis: 'Adapting',
+    scenario: '海外の会議中、相手の反応を見ていると、自分の説明方法が相手に伝わっていない可能性があると感じた。',
+    text: 'あなたはその場で説明のアプローチを変えて（図を使う、例を変える、ペースを落とすなど）、相手の理解を確認しながら話を進める。',
+    scene: 'オンライン・対面の海外メンバーとの会議',
+    party: '多国籍チームメンバー',
+    hint: 'リアルタイム適応・コミュニケーションスタイルの現場での切り替え行動',
+    tradeoff: 'その場での調整は効果的だが、一貫性が失われると相手に「不安定な人」と映ることもある',
+    reverse: false
+  },
+  {
+    axis: 'Adapting',
+    scenario: '現地採用のインドネシア人社員が、あなたの指示に対して「できます」と言いながら、実際には期限までに完成しなかった。',
+    text: 'あなたはまず「できます」が文化的にコミットメントではなく「努力します」の意味である可能性を考慮し、次回から中間確認のプロセスを設ける。',
+    scene: '東南アジア現地採用スタッフのマネジメント',
+    party: 'インドネシア人現地採用スタッフ',
+    hint: '異文化ギャップの「文化的解釈」による原因帰属行動',
+    tradeoff: '文化的解釈は寛容な対応を可能にするが、結果責任の追及が甘くなるリスクも伴う',
+    reverse: false
+  },
+  {
+    axis: 'Adapting',
+    scenario: '欧米型の「意見を積極的に述べる・議論する」文化のプロジェクトと、アジア型の「調和・間接コミュニケーション」のプロジェクトを同時期に担当している。',
+    text: 'あなたは両プロジェクトで意識的にコミュニケーションスタイルを切り替えて対応する（切り替えに違和感はほとんどない）。',
+    scene: '複数の異なる文化のプロジェクトを同時担当',
+    party: '欧米チーム・アジアチームの双方',
+    hint: '文化スイッチング能力（Cultural Code-Switching）の実際',
+    tradeoff: '切り替えは高い適応力の証だが、どちらの文化にも「本当の自分」を出せないストレスが蓄積する可能性も',
+    reverse: false
+  },
+  {
+    axis: 'Adapting',
+    scenario: '海外出張中に、文化的誤解からパートナーとの関係がぎこちなくなる出来事が起きた。',
+    text: 'あなたはこの状況で原因を自分の言動に帰属させ、相手の文化的背景を調べ直してリカバリーの行動を取る。',
+    scene: '海外出張中のトラブル対応',
+    party: '海外パートナー・現地スタッフ',
+    hint: '異文化摩擦発生時のレジリエンスと自己修正行動',
+    tradeoff: '自己帰属は学習と改善を促すが、相手側に問題がある場合に責任を抱え込みすぎるリスクも',
+    reverse: false
+  },
+  {
+    axis: 'Adapting',
+    scenario: '赴任先の現地スタッフが「なぜ日本式の進め方をしなければいけないのか」と反発を示している。',
+    text: 'あなたは自分のやり方を主張する前に、まず現地の慣行を理解し、現地流で効果的な部分は取り入れることを選ぶ。',
+    scene: '海外赴任・現地法人のマネジメント',
+    party: '現地採用スタッフ全体',
+    hint: '「自分の常識」を手放す適応意欲と行動',
+    tradeoff: '現地適応は関係構築を加速するが、本社からは「会社の基準を守っていない」と見なされるリスクも',
+    reverse: false
+  },
+  {
+    axis: 'Adapting',
+    scenario: 'グローバルキャリアを積む中で、ある文化圏でのビジネスに慣れてきたとき、別の全く異なる文化圏に転勤の話が来た。',
+    text: 'あなたはこれまでのやり方をリセットし、新しい文化の学習を楽しみながら始める姿勢を持てる。',
+    scene: '新たな文化圏への異動・赴任',
+    party: 'なし（自己の内的態度の問題）',
+    hint: '文化的好奇心と「学習リセット」への心理的準備',
+    tradeoff: 'リセット能力は広いキャリアを可能にするが、専門性の深化より広さを優先してしまうトレードオフも',
+    reverse: false
+  }
+
+]; // end QUESTIONS
+
+/* ================================================================
+   3. JAPAN AVERAGE SCORES (比較用 — 研究・調査に基づく推定値)
+   出典: Erin Meyer Culture Map スコア + 日本人ビジネスパーソン調査推定値
+================================================================ */
+var JP_AVERAGES = {
+  Communicating: 28,  // High Context傾向が強い
+  Evaluating:    22,  // 間接的フィードバック傾向
+  Leading:       32,  // 階層型傾向が強い
+  Deciding:      62,  // コンセンサス重視
+  Trusting:      35,  // 関係型信頼だが閉じた傾向
+  Disagreeing:   25,  // 対立回避傾向が強い
+  Scheduling:    78,  // 厳密計画型
+  Adapting:      40   // 文化適応力は中程度
+};
+
+/* ================================================================
+   4. CULTURE GAP DATA — 日本からの赴任先別ギャップ
+================================================================ */
+var CULTURE_GAPS = [
+  {
+    from: '🇯🇵 日本',
+    to: '🇺🇸 アメリカ',
+    gaps: [
+      { main: '結論先行（BLUF）', desc: '日本の「背景→結論」型から「結論→根拠」型へ。メール・プレゼン全てで最初の1文が命になる' },
+      { main: '沈黙はリスク', desc: '会議での沈黙は「同意」ではなく「混乱・不満」と解釈される。積極的な発言が参加の証となる' },
+      { main: '直接フィードバック', desc: '曖昧な改善依頼は相手に届かない。具体的な問題点を感情なく明示することが相互の敬意の表れ' }
+    ]
+  },
+  {
+    from: '🇯🇵 日本',
+    to: '🇮🇳 インド',
+    gaps: [
+      { main: 'YES ≠ 同意', desc: '「Yes, yes」は同意ではなく「聞いています」の意味。コミットメントは別途確認が必要' },
+      { main: '関係構築が契約に先行', desc: '実務より先に個人的な信頼関係を構築することが商取引の前提。ビジネス前の雑談・食事は投資' },
+      { main: '時間感覚の差', desc: 'IST（Indian Stretchable Time）という概念がある。締め切りは「目安」として扱われることが多い' }
+    ]
+  },
+  {
+    from: '🇯🇵 日本',
+    to: '🇩🇪 ドイツ',
+    gaps: [
+      { main: '論理・根拠の厳密性', desc: 'データなき主張は受け入れられない。感情論・雰囲気での説得は逆効果。論拠の明確さが信頼の基盤' },
+      { main: '事前準備の義務化', desc: '会議アジェンダ・資料は必ず事前共有が必要。「とりあえず集まって話す」式の会議は機能しない' },
+      { main: '責任の明確化', desc: '「なんとなく全員で」は通じない。誰が何を・いつまでに・どう判断するかを明確に文書化する必要がある' }
+    ]
+  },
+  {
+    from: '🇯🇵 日本',
+    to: '🇧🇷 ブラジル',
+    gaps: [
+      { main: '関係 > タスク', desc: '仕事の前に人間関係を確立することが全ての基本。「なぜこんなに雑談に時間をかけるのか」という感覚は危険' },
+      { main: '時間は流動的', desc: '会議の開始時間・締め切りは柔軟。これを「ルーズ」と批判すると関係が壊れる' },
+      { main: '感情表現の豊かさ', desc: '熱量のない話し方・表情は「興味がない」「信頼していない」と受け取られる。表情と声のトーンが重要' }
+    ]
+  }
+];
+
+/* ================================================================
+   5. TYPE DEFINITIONS (6タイプ)
+   v3新要素：stressEnvs（ストレス環境）、countryReasons（国との相性理由）、workstyles（業務スタイル）
+================================================================ */
+var TYPES = [
+  /* ---- 0: Global Integrator ---- */
+  {
+    id: 'integrator',
+    name: 'Global Integrator',
+    tagline: '多様性を統合し、文化境界を橋渡しするリーダー',
+    level: 'ADVANCED',
+    level_color: '#059669',
+    summary: '<strong>Global Integratorは、グローバルビジネス環境において最も汎用性の高い行動プロファイルです。</strong>8つの文化軸において全体的にスコアが高く、かつ特定の軸に極端な偏りがないことが特徴です。これは「八方美人」ではなく、<strong>異なる文化価値観をリアルタイムで読み取り、その場に最適な行動に切り替えられる能力</strong>を意味します。海外会議では相手の文化スタイルに合わせてコミュニケーションを変え、フィードバック場面では率直さと配慮を状況判断で調整できます。多国籍チームの「文化ブリッジ」として最も高い市場価値を持つプロファイルです。<br><br><strong>ただし、適応コストの蓄積と、自分自身の明確な立場の希薄化には注意が必要です。</strong>',
+    sub_attrs: ['高適応', '文化統合', '橋渡し型', '全軸バランス'],
+    strengths: [
+      { icon: '🌐', text: '多国籍チームの異文化ブリッジとして機能し、摩擦を統合的解決に転換できる' },
+      { icon: '🔄', text: '文化スイッチング能力が高く、状況に応じてコミュニケーションスタイルを即座に変えられる' },
+      { icon: '🤝', text: 'タスク型・関係型の双方アプローチで信頼関係を構築できる稀少なプロファイル' }
+    ],
+    challenges: [
+      { icon: '⚠️', text: '全体調整に注力しすぎて、自分自身の明確な立場・主張が見えにくくなることがある' },
+      { icon: '🎯', text: '全方位適応を意識するあまり、個人ブランドや専門的立場が薄まるリスク' },
+      { icon: '🔋', text: '文化間ギャップの仲介を一人で担いすぎてバーンアウトに至る傾向がある' }
+    ],
+    stressEnvs: [
+      { icon: '⚡', text: '「明確な自己主張を求める欧米環境」でバランス型が優柔不断に映りやすい' },
+      { icon: '⏱️', text: '常に相手に合わせようとする姿勢が長期的に高い認知負荷を生む' },
+      { icon: '🎭', text: '「あなたはどう思うか？」を直接問われる場面で答えに詰まりやすい' }
+    ],
+    friction: [
+      { icon: '⚡', title: '自己主張の曖昧さ', desc: '欧米型の「明確な個人スタンスが前提」文化圏では、バランス型が優柔不断・信念のない人物に映ることがある' },
+      { icon: '⏱️', title: '適応コストの蓄積', desc: '常に相手に合わせる姿勢は長期的に高い認知負荷を生み、疲弊とアイデンティティ喪失を招くことがある' }
+    ],
+    orgs: [
+      { name: '多国籍マトリクス組織', fit: '最適', fit_color: '#059669', desc: '複数文化が交差する環境で最大の強みを発揮' },
+      { name: 'グローバルコンサルティング', fit: '高適合', fit_color: '#2563eb', desc: '多様なクライアントへの適応が求められる環境' },
+      { name: '外資系企業・日本法人', fit: '高適合', fit_color: '#2563eb', desc: '本社-現地の架け橋ポジションで高い評価' },
+      { name: '単一文化型大企業', fit: '要調整', fit_color: '#d97706', desc: '適応スキルが十分に発揮されない可能性' }
+    ],
+    workstyles: ['グローバルPM', 'クロスボーダー調整', '多国籍チームリード', '現地法人統括', '異文化研修設計'],
+    careers: ['グローバルPM', '国際ビジネス開発', '異文化研修コンサル', 'グローバルHR', '外資系コンサル'],
+    industries: ['IT/通信', '商社', 'コンサルティング', '国際機関', '教育'],
+    countries: [
+      { flag: '🇸🇬', name: 'シンガポール', reason: '多文化都市国家。Low/High Context両方が混在するハイブリッド環境が強みを最大化' },
+      { flag: '🇨🇦', name: 'カナダ', reason: '高い多様性許容度と協調文化。「橋渡し型」の行動スタイルが自然に評価される' },
+      { flag: '🇳🇱', name: 'オランダ', reason: '率直さと文化的柔軟性の両立。国際ビジネスの中継地として全文化スタイルが求められる' }
+    ],
+    risks: [
+      { name: '対立ストレス', level: '低', level_color: '#059669', fill_color: '#6ee7b7', pct: 25 },
+      { name: '曖昧指示環境での疲弊', level: '低', level_color: '#059669', fill_color: '#6ee7b7', pct: 22 },
+      { name: '自己主張不足リスク', level: '中', level_color: '#d97706', fill_color: '#fcd34d', pct: 52 }
+    ],
+    dev_themes: [
+      { theme: 'Strategic Presence', text: '「調整役」から「思想リーダー」へ。自分固有の文化哲学を言語化し、グローバルでのブランドを確立する' },
+      { theme: 'Assertive Communication', text: '意見の調整だけでなく、明確な立場表明と説得力ある主張を継続的に訓練する' },
+      { theme: 'Resilience Management', text: '文化仲介の消耗を認識し、適切なセルフケアと役割境界の設定を意識化する' }
+    ],
+    actions: [
+      '週1回、自分の「率直な意見」を英語で1分間スピーチする練習をする（録音して確認）',
+      '重要な判断場面では「自分はどのスタンスか」を先に決めてから、調整の議論に入る習慣をつける',
+      '多国籍チームでの経験を「文化ポートフォリオ」として記録・言語化し、昇進・採用の場面で活用する'
+    ]
+  },
+
+  /* ---- 1: Strategic Challenger ---- */
+  {
+    id: 'challenger',
+    name: 'Strategic Challenger',
+    tagline: '論理と直接性でグローバル市場を切り開く',
+    level: 'ADVANCED',
+    level_color: '#2563eb',
+    summary: '<strong>Strategic Challengerは、外資系・欧米型ビジネス環境において最も即戦力に近い行動プロファイルです。</strong>Evaluating（直接フィードバック）とDisagreeing（建設的対立）のスコアが高く、感情より論理・関係より成果を優先する行動傾向が特徴です。アメリカ・ドイツ・オーストラリアなどの文化圏では高く評価される資質です。<br><br><strong>一方、日本・東アジア・中東などの高コンテクスト・関係型文化圏では重大な摩擦リスクがあります。「率直すぎる」「配慮がない」と受け取られ、気づかないうちに関係が壊れているケースがあります。</strong>',
+    sub_attrs: ['高論理', '高対立耐性', '直接型', '高実行'],
+    strengths: [
+      { icon: '💡', text: 'データと論理に基づく主張が明確で、グローバルな議論・交渉で存在感を発揮できる' },
+      { icon: '⚡', text: '建設的対立を恐れず、チームの思考を刺激し意思決定の質を高める' },
+      { icon: '🎯', text: 'スピーディーな意思決定と実行力で、変化の速いグローバル環境に適応できる' }
+    ],
+    challenges: [
+      { icon: '⚠️', text: 'アジア・中東圏の「対立を避ける」文化圏では、強引・無礼と受け取られるリスクがある' },
+      { icon: '🤝', text: '関係構築より成果を優先するあまり、長期的なパートナーシップが脆くなることがある' },
+      { icon: '🌐', text: '合意形成・根回し文化との接点で大きなフラストレーションが生まれやすい' }
+    ],
+    stressEnvs: [
+      { icon: '🔄', text: '曖昧指示・根回し重視の環境で「なぜ物事が進まないのか」という強いフラストレーションが生まれる' },
+      { icon: '⏸️', text: '意思決定が遅い合意形成型組織でのストレス蓄積が顕著' },
+      { icon: '😶', text: 'アジア型の「沈黙=合意・不満の両方」という曖昧なシグナルへの耐性が低い' }
+    ],
+    friction: [
+      { icon: '⚡', title: 'アジア型合意文化との摩擦', desc: '「決定済みなのに何故また議論するのか」という苛立ちが生じやすい。合意形成への時間投資を「無駄」と感じてしまう' },
+      { icon: '🤫', title: 'High-Context文化での誤解', desc: '率直すぎる表現が相手の面子を傷つけ、見えない形で関係が悪化することがある。特に東アジア・中東圏で注意が必要' }
+    ],
+    orgs: [
+      { name: '外資系戦略コンサル', fit: '最適', fit_color: '#059669', desc: '論理・直接性・スピードが評価される環境' },
+      { name: '欧米型成果主義企業', fit: '最適', fit_color: '#059669', desc: 'アウトカムベースの評価制度でパフォーマンス最大化' },
+      { name: 'グローバルスタートアップ', fit: '高適合', fit_color: '#2563eb', desc: '意思決定スピードと直接性が強みになる環境' },
+      { name: '日系大企業・官僚型組織', fit: '高摩擦', fit_color: '#dc2626', desc: '合意形成プロセスへの適応が大きな課題となる' }
+    ],
+    workstyles: ['海外新規営業', '戦略交渉・M&A', '外資系クライアント折衝', '多国籍チームリード', '事業開発'],
+    careers: ['戦略コンサルタント', '外資系営業', 'ビジネス交渉人', '事業開発マネージャー', '起業家'],
+    industries: ['金融', 'IT/通信', 'コンサルティング', '法律・会計', 'メーカー（グローバル部門）'],
+    countries: [
+      { flag: '🇺🇸', name: 'アメリカ', reason: 'Low Context・Fast Decision・Direct Feedbackとの相性が高い。「議論して正直に言い合う」文化が強みを引き出す' },
+      { flag: '🇩🇪', name: 'ドイツ', reason: '論理的根拠・明確な責任範囲・事実ベースの対話という行動パターンがドイツのビジネス文化と完全に一致' },
+      { flag: '🇦🇺', name: 'オーストラリア', reason: '直接的なコミュニケーションと率直な意見交換を重視する文化。階層意識が低くフラットな議論を好む' }
+    ],
+    risks: [
+      { name: 'アジア・中東文化との摩擦', level: '高', level_color: '#dc2626', fill_color: '#fca5a5', pct: 82 },
+      { name: '関係型信頼構築の不足', level: '中', level_color: '#d97706', fill_color: '#fcd34d', pct: 58 },
+      { name: '合意形成コストへのストレス', level: '高', level_color: '#dc2626', fill_color: '#fca5a5', pct: 74 }
+    ],
+    dev_themes: [
+      { theme: 'Cultural Empathy', text: 'アジア・中東・ラテン系の文化における「関係性と信頼」の仕組みを体系的に学ぶ' },
+      { theme: 'Diplomatic Assertiveness', text: '「率直さ」を維持しながら相手への配慮を組み込んだ表現技術を習得する' },
+      { theme: 'Consensus Navigation', text: '合意形成プロセスを「非効率」ではなく「長期投資」として捉え直す戦略を学ぶ' }
+    ],
+    actions: [
+      '重要発言の前に「この文化圏では何が失礼にあたるか」を3秒確認する習慣をつける',
+      'アジア・中東系のビジネスパートナーと月1回、業務外での交流の場を意図的に設ける',
+      '「率直すぎた」と感じた場面を振り返り、文化的に配慮した代替表現を記録するノートをつける'
+    ]
+  },
+
+  /* ---- 2: Relationship Builder ---- */
+  {
+    id: 'builder',
+    name: 'Relationship Builder',
+    tagline: '信頼の深さでグローバルをつなぐ',
+    level: 'PROFICIENT',
+    level_color: '#7c3aed',
+    summary: '<strong>Relationship Builderは、長期的な信頼関係と深い人間的つながりを核心に持つ行動プロファイルです。</strong>Trusting（信頼構築）とCommunicating（間接性）のスコアが高く、関係の質を仕事の成果と同等以上に重視する傾向があります。フランス・ブラジル・インド・中東など、<strong>関係型信頼が商取引の前提となる文化圏での圧倒的な強み</strong>です。<br><br><strong>ただし、タスク型・スピード重視の欧米環境では「仕事が遅い」「決断しない」と見られるリスクがあります。また、対立を避けすぎることで本当の意見が伝わらず、「曖昧な合意」が積み重なる危険性があります。</strong>',
+    sub_attrs: ['高共感', '高関係構築', '長期視点', '信頼型'],
+    strengths: [
+      { icon: '🤝', text: '異文化でも「人として」深い信頼を構築できる、希少な共感力と傾聴力を持つ' },
+      { icon: '🌱', text: '長期的なグローバルパートナーシップを維持し、関係資産を組織の強みに変えられる' },
+      { icon: '💬', text: '非言語コミュニケーションや文化的ニュアンスの読み取りが鋭く、誤解を予防できる' }
+    ],
+    challenges: [
+      { icon: '⚠️', text: '対立を避けすぎることで、本当の意見が伝わらず「曖昧な合意」が積み重なるリスク' },
+      { icon: '⏱️', text: 'スピードと効率を重視するタスク型文化圏（北米・北欧）では「非効率」と見なされやすい' },
+      { icon: '📊', text: '数値・成果指標よりも「関係の質」を優先しすぎて、KPI達成が後回しになることがある' }
+    ],
+    stressEnvs: [
+      { icon: '💥', text: '「成果だけ出せばいい」という短期成果主義の環境で、関係構築への投資が無駄とされるとき' },
+      { icon: '📢', text: '意見を直接かつ公開の場で求められ続ける環境でのストレス蓄積' },
+      { icon: '⏰', text: '関係構築を「時間の無駄」として切り捨てる組織文化との不一致' }
+    ],
+    friction: [
+      { icon: '⚡', title: 'タスク型文化（米・独）との速度摩擦', desc: '「なぜ雑談に時間を使うのか」という相手の苛立ちが生じやすい。関係投資の価値が伝わらない環境での孤立リスク' },
+      { icon: '📢', title: '意見の不可視化リスク', desc: '対立を恐れて本音を言わないため、チームの心理的安全性が下がることがある。「何を考えているのか分からない」と言われるケース' }
+    ],
+    orgs: [
+      { name: '国際NGO・開発機関', fit: '最適', fit_color: '#059669', desc: '信頼関係が直接成果につながる環境' },
+      { name: '外交・国際関係', fit: '最適', fit_color: '#059669', desc: '長期パートナーシップが核心となる仕事' },
+      { name: '高関係構築型企業（商社）', fit: '高適合', fit_color: '#2563eb', desc: '関係資産が競争優位になる環境' },
+      { name: '高速スタートアップ', fit: '高摩擦', fit_color: '#dc2626', desc: 'スピードと直接性が求められる環境' }
+    ],
+    workstyles: ['深耕営業', '国際パートナー折衝', '外交・渉外', 'グローバルHR', '現地法人統括'],
+    careers: ['国際NGO/NPO職員', '外交官・国際機関専門家', 'グローバルHR', '国際教育コンサル', '商社（海外営業）'],
+    industries: ['商社', '教育', 'NGO/NPO', '官公庁・国際機関', '小売（グローバル展開）'],
+    countries: [
+      { flag: '🇫🇷', name: 'フランス', reason: '個人的な信頼関係が商取引の前提。知性的な議論と関係の深さが両立する文化で強みが最大化' },
+      { flag: '🇧🇷', name: 'ブラジル', reason: 'Jeitinho（独自の人間的解決策）文化。関係の深さが全ての意思決定に影響し、信頼構築能力が直接業績に直結' },
+      { flag: '🇸🇦', name: 'サウジアラビア', reason: '信頼関係なしのビジネスは成立しない文化。長期的な関係投資への理解と実践能力が決定的な強みになる' }
+    ],
+    risks: [
+      { name: '意見不表明による影響力低下', level: '高', level_color: '#dc2626', fill_color: '#fca5a5', pct: 72 },
+      { name: 'スピード文化との摩擦', level: '中', level_color: '#d97706', fill_color: '#fcd34d', pct: 55 },
+      { name: '感情的バーンアウト', level: '中', level_color: '#d97706', fill_color: '#fcd34d', pct: 46 }
+    ],
+    dev_themes: [
+      { theme: 'Constructive Assertiveness', text: '関係を大切にしながら、明確な意見を伝える「外交的率直さ」の技術を習得する' },
+      { theme: 'Results Language', text: '関係の成果を「数値・具体的成果」で語る力をつけ、タスク型文化圏での評価を高める' },
+      { theme: 'Boundary Setting', text: '長期的な信頼維持のために、自分のエネルギー管理と役割境界の設定を意識化する' }
+    ],
+    actions: [
+      '「私はXXXだと思います」という一人称の意見表明を週3回以上、実務の場で実践する',
+      '重要な会議では事前に「自分はどの立場で発言するか」を1文で書いておく習慣をつける',
+      '信頼している同僚から「あなたの意見が見えない」という場面のフィードバックを月1回もらう'
+    ]
+  },
+
+  /* ---- 3: Consensus Harmonizer ---- */
+  {
+    id: 'harmonizer',
+    name: 'Consensus Harmonizer',
+    tagline: '合意の力で組織を動かすプロセスの達人',
+    level: 'PROFICIENT',
+    level_color: '#0891b2',
+    summary: '<strong>Consensus Harmonizerは、日系・北欧型の合意形成プロセスに最も高い適応性を持つ行動プロファイルです。</strong>Deciding（コンセンサス志向）とTrusting（関係型）のスコアが高く、全員が納得した状態で組織を動かすことを重視します。北欧・日本型のプロジェクト推進と、リスク最小化型の意思決定環境では圧倒的な強みを発揮します。<br><br><strong>しかし、トップダウン型や即断型の文化圏（アメリカ・中国）では「決断が遅い」「優柔不断」と批判を受けるリスクがあります。また、グローバルでの即時対応が求められる場面では著しく不利になる可能性があります。</strong>',
+    sub_attrs: ['高コンセンサス', '関係重視', 'リスク回避', 'プロセス型'],
+    strengths: [
+      { icon: '🤝', text: 'あらゆる立場の意見を統合し、持続可能な合意を形成できる高い会議ファシリテーション能力' },
+      { icon: '🛡️', text: '意思決定の質と安定性を重視するため、実施後のチームの分断や反発が起きにくい' },
+      { icon: '🌱', text: '丁寧な関係構築と段階的な信頼の積み上げで、長期的なパートナーシップを育てられる' }
+    ],
+    challenges: [
+      { icon: '⏱️', text: '合意形成プロセスに時間がかかりすぎて、市場機会を逃すリスクがある' },
+      { icon: '⚡', text: '対立や批判を避けようとするあまり、本質的な問題が未解決のまま「合意したことにされる」危険性' },
+      { icon: '🌍', text: 'トップダウン文化圏での意思決定が著しく遅く見える。「リーダーシップがない」と誤解されることも' }
+    ],
+    stressEnvs: [
+      { icon: '🔥', text: '即断・トップダウンが当然の文化圏（中国・アメリカ）での意思決定圧力' },
+      { icon: '💥', text: '合意なしに決定が次々と変わる組織での「土台のなさ」による疲弊' },
+      { icon: '⏰', text: '「明日の朝までに決めてください」という急迫環境での強いプレッシャー' }
+    ],
+    friction: [
+      { icon: '⚡', title: '速度圧力との摩擦', desc: '「なぜそんなに時間がかかるのか」という外部からの圧力に対し、プロセス重視との板挟みになりやすい' },
+      { icon: '🎯', title: '決断の先延ばし問題', desc: '全員の合意を求めるあまり、決定が遅れて機会損失が生まれる。スタートアップや急成長環境では致命的になることも' }
+    ],
+    orgs: [
+      { name: '日系大企業（本社）', fit: '最適', fit_color: '#059669', desc: '稟議・根回し・合意形成文化との高い親和性' },
+      { name: '北欧型フラット企業', fit: '高適合', fit_color: '#2563eb', desc: '全員参加型決定とフラットな対話文化との一致' },
+      { name: 'NGO・公的機関', fit: '高適合', fit_color: '#2563eb', desc: '多様なステークホルダーの合意が必要な環境' },
+      { name: 'スタートアップ・外資系', fit: '高摩擦', fit_color: '#dc2626', desc: 'スピードと即断が求められる環境での摩擦リスク' }
+    ],
+    workstyles: ['多国籍PMI（統合）', '組織変革ファシリテーター', 'グローバルHR', '国際政策立案', 'クロスファンクション調整'],
+    careers: ['国際プロジェクト調整官', 'チェンジマネジメント専門家', '組織コンサルタント', '外交官', 'グローバルHRマネージャー'],
+    industries: ['官公庁・国際機関', 'コンサルティング', '商社', 'メーカー（グローバル調整部門）', '教育'],
+    countries: [
+      { flag: '🇯🇵', name: '日本（本社・グローバル部門）', reason: '合意形成・根回し文化との完全な一致。慎重な意思決定と関係維持を重視する環境で最大の強みを発揮' },
+      { flag: '🇸🇪', name: 'スウェーデン', reason: 'Lagom（バランスを重視する）文化。全員参加・水平的な意思決定プロセスが当然とされる環境' },
+      { flag: '🇳🇱', name: 'オランダ', reason: 'Polderモデル（多者合意型）の意思決定文化。コンセンサス達成への執念が強みを引き出す' }
+    ],
+    risks: [
+      { name: 'スピード不足による機会損失', level: '高', level_color: '#dc2626', fill_color: '#fca5a5', pct: 75 },
+      { name: '決断力不足の誤解リスク', level: '中', level_color: '#d97706', fill_color: '#fcd34d', pct: 58 },
+      { name: '対立回避による問題先送り', level: '中', level_color: '#d97706', fill_color: '#fcd34d', pct: 50 }
+    ],
+    dev_themes: [
+      { theme: 'Decisive Action', text: 'プロセス重視を維持しながら「ここで決める」という明確なコミットメントを実践する訓練をする' },
+      { theme: 'Constructive Disagreement', text: '合意を壊さずに「私はこの点に懸念がある」と明示的に伝えるスキルを磨く' },
+      { theme: 'Speed Flexibility', text: '状況に応じて合意プロセスを短縮できる「緊急モード」を事前に設計しておく' }
+    ],
+    actions: [
+      '次の会議で「私はXXXという懸念がある」と1回は発言することを事前に決めておく',
+      '「全員合意が不要な決定と必要な決定」を事前に分類する習慣をプロジェクト開始時につける',
+      '月1回、「今週、自分は決定を遅らせたか」を振り返るセルフモニタリングを行う'
+    ]
+  },
+
+  /* ---- 4: Adaptive Switcher ---- */
+  {
+    id: 'switcher',
+    name: 'Adaptive Switcher',
+    tagline: '状況に応じて文化を切り替える高速適応者',
+    level: 'ADVANCED',
+    level_color: '#059669',
+    summary: '<strong>Adaptive Switcherは、文化的スイッチング速度においてグローバルトップクラスの行動プロファイルです。</strong>Adapting（異文化適応）とSchedulingの柔軟性が特に高く、異なる文化環境に置かれても自分のコミュニケーションスタイルを素早く修正・調整できます。海外出張・短期赴任・多国籍プロジェクトの短期集中型環境で最も力を発揮するタイプです。<br><br><strong>ただし、「高適応であること」は「全ての文化を深く理解していること」とは異なります。表面的な適応は時として相手に「誠実でない」「本音がわからない」という印象を与えるリスクがあります。</strong>',
+    sub_attrs: ['超高適応', '高速修正', '柔軟型', '環境依存型'],
+    strengths: [
+      { icon: '⚡', text: 'あらゆる文化環境に迅速に適応でき、着任後の立ち上がり速度が他のプロファイルより圧倒的に速い' },
+      { icon: '🔄', text: '会議・交渉・フィードバックなど全場面でリアルタイムにスタイルを調整できる高い認知的柔軟性' },
+      { icon: '🌍', text: '複数の文化圏を同時に扱うマルチカルチャル環境での「通訳者・調整者」として機能できる' }
+    ],
+    challenges: [
+      { icon: '🎭', text: '過度な適応が「自分の芯がない」という印象を与え、信頼関係の構築を妨げることがある' },
+      { icon: '🔋', text: '常に環境に合わせようとする認知的疲弊が蓄積し、長期赴任ではバーンアウトリスクが高まる' },
+      { icon: '🎯', text: '広く浅く適応するあまり、特定の文化圏での深い専門性が育ちにくい' }
+    ],
+    stressEnvs: [
+      { icon: '🎭', text: '「あなたの本音・立場は何か」を繰り返し問われる単一文化の深い関係構築環境' },
+      { icon: '📍', text: '長期的な文化的「根」を張ることを求められる環境での自己アイデンティティの揺らぎ' },
+      { icon: '🔋', text: '適応コストが高い複数文化圏を同時に対応し続けることによる認知的疲弊' }
+    ],
+    friction: [
+      { icon: '🎭', title: 'アイデンティティの曖昧さ', desc: '「あなたは本当は何者か？」という問いに対して明確な答えが出しにくく、深い信頼関係の構築が難しい場面がある' },
+      { icon: '🔋', title: '適応コストの蓄積', desc: '複数文化への同時適応は高い認知負荷を伴い、長期的なパフォーマンス維持が難しくなる危険性がある' }
+    ],
+    orgs: [
+      { name: '多国籍M&A・PMI', fit: '最適', fit_color: '#059669', desc: '複数文化の融合が求められる環境で圧倒的な強み' },
+      { name: 'グローバルコンサルティング', fit: '最適', fit_color: '#059669', desc: '短期集中・多クライアント対応の環境に最適' },
+      { name: '外資系スタートアップ', fit: '高適合', fit_color: '#2563eb', desc: '変化の速い環境での適応スピードが評価される' },
+      { name: '長期単一国赴任', fit: '要調整', fit_color: '#d97706', desc: '深い文化的根付きへの意識的な努力が必要' }
+    ],
+    workstyles: ['多国籍PM（短期集中型）', 'グローバルM&A', 'クロスボーダー事業統合', '海外新規市場開拓', '異文化チームビルディング'],
+    careers: ['グローバルPMO', '国際M&Aアドバイザー', '外資系コンサルタント', '海外事業開発', '国際研修トレーナー'],
+    industries: ['コンサルティング', 'M&A・PE', 'IT/通信', '商社', '国際機関'],
+    countries: [
+      { flag: '🇦🇪', name: 'UAE・ドバイ', reason: '多国籍ビジネスハブ。世界中の文化が交差する環境で、高速適応能力が最大の武器となる' },
+      { flag: '🇸🇬', name: 'シンガポール', reason: '東西文化の交差点。4カ国語社会であり、文化的スイッチングが日常的に求められる環境' },
+      { flag: '🇭🇰', name: '香港', reason: '中国系・英国系・グローバルが混在。文化的柔軟性と素早い適応力が直接的なビジネス成果に繋がる' }
+    ],
+    risks: [
+      { name: '自己アイデンティティの希薄化', level: '中', level_color: '#d97706', fill_color: '#fcd34d', pct: 55 },
+      { name: '長期的な深い文化理解の不足', level: '中', level_color: '#d97706', fill_color: '#fcd34d', pct: 48 },
+      { name: '適応コストによるバーンアウト', level: '高', level_color: '#dc2626', fill_color: '#fca5a5', pct: 68 }
+    ],
+    dev_themes: [
+      { theme: 'Authentic Core', text: '「どの文化でも変わらない自分の核心価値」を言語化し、適応しながらも一貫したアイデンティティを確立する' },
+      { theme: 'Cultural Depth', text: '広い適応だけでなく、特定の文化・言語に深く投資して「専門的な文化理解」を獲得する' },
+      { theme: 'Energy Management', text: '適応コストを認識し、回復のためのリチャージ戦略を日常的に設計する' }
+    ],
+    actions: [
+      '「どの文化でも変わらない自分の3つの価値観」を英語で書き、全ての文化圏の相手に伝えられるよう準備する',
+      '最も深く関わりたい文化圏を1つ選び、その言語・歴史・商習慣を意図的に学ぶ時間を月4時間確保する',
+      '月1回、「自分が適応しすぎていないか」を信頼できる同僚に確認するリフレクションの場を作る'
+    ]
+  },
+
+  /* ---- 5: Independent Pioneer ---- */
+  {
+    id: 'pioneer',
+    name: 'Independent Pioneer',
+    tagline: '独自の視点でグローバルの枠を超える先駆者',
+    level: 'DEVELOPING',
+    level_color: '#d97706',
+    summary: '<strong>Independent Pioneerは、既存の文化的枠組みにとらわれない独創的な視点と高い自律性を持つプロファイルです。</strong>Adapting（文化適応）やTrusting（関係構築）のスコアが低め、かつLeading（自律性・フラット志向）が高い傾向があります。これはアントレプレナーシップや独立系の専門職において大きな強みになります。<br><br><strong>しかし、グローバルチームの協働においては「独りよがり」「協働できない人」に映るリスクがあります。関係構築・信頼形成への意識的な投資が、グローバルキャリアの最重要課題となります。</strong>',
+    sub_attrs: ['高自律', '独創型', '実行型', '先駆者'],
+    strengths: [
+      { icon: '💡', text: '固定観念にとらわれない独創的な発想で、グローバルな課題に新しい解決策を提示できる' },
+      { icon: '🚀', text: '高い自律性と実行力で、組織の制約を超えた新しいビジネスモデルを切り開く力がある' },
+      { icon: '🔭', text: '多様な分野を横断する知的好奇心が、予想外の価値創造に繋がることがある' }
+    ],
+    challenges: [
+      { icon: '⚠️', text: 'チームや組織との協調が苦手で、「独りよがり」「協働できない人」と評価されるリスク' },
+      { icon: '🌐', text: '関係構築・信頼形成への投資が少なく、グローバルでの長期パートナーシップが脆くなりがち' },
+      { icon: '🔄', text: '文化的差異を学習機会として捉える姿勢が弱く、摩擦が生じた際の原因理解が困難になる' }
+    ],
+    stressEnvs: [
+      { icon: '👥', text: '集団の和を最優先とする組織文化での「出る杭は打たれる」状況' },
+      { icon: '🔗', text: '意思決定に全員の合意を要求する官僚的プロセスでの閉塞感' },
+      { icon: '🤝', text: '「まず信頼関係を作ってから」という前提が強い文化圏での孤立' }
+    ],
+    friction: [
+      { icon: '👥', title: '集団主義文化（日本・中国・韓国）との摩擦', desc: '「組織のために動く」という価値観との根本的な不一致。「チームプレーができない人」と見られるリスクが高い' },
+      { icon: '🤝', title: '関係型信頼文化との断絶', desc: '「まず人間関係を作ってから仕事」という前提を持つ文化圏での孤立リスク。契約や成果だけで動こうとすると信頼を失いやすい' }
+    ],
+    orgs: [
+      { name: 'スタートアップ・起業', fit: '最適', fit_color: '#059669', desc: '自律性と独創性が価値を生む環境' },
+      { name: 'クリエイティブ・研究機関', fit: '高適合', fit_color: '#2563eb', desc: '個の専門性が直接評価される環境' },
+      { name: 'フリーランス・独立系', fit: '高適合', fit_color: '#2563eb', desc: '組織の制約なく独自路線を追求できる' },
+      { name: '大企業・多国籍チーム', fit: '高摩擦', fit_color: '#dc2626', desc: '協調と協働への意識的な取り組みが必須' }
+    ],
+    workstyles: ['起業・新規事業立ち上げ', '独立コンサルタント', 'クリエイティブ領域', 'リサーチ・開発', '専門性特化型海外営業'],
+    careers: ['起業家', '研究者・学者', 'クリエイティブディレクター', 'フリーランス専門家', 'ジャーナリスト'],
+    industries: ['IT（スタートアップ）', 'クリエイティブ・広告', '教育・研究', 'メディア', '金融（独立系）'],
+    countries: [
+      { flag: '🇮🇱', name: 'イスラエル', reason: 'Chutzpah（大胆な自己主張）文化。権威への挑戦・直接的な意見表明が当然とされる最も自律性が評価される環境' },
+      { flag: '🇺🇸', name: 'アメリカ（シリコンバレー）', reason: '個人の専門性と独自ビジョンが最大価値とされる環境。Failfastの文化が独自路線の実験を許容する' },
+      { flag: '🇪🇪', name: 'エストニア', reason: 'デジタル先進国・スタートアップ文化。個人の独創性と自律的な行動力が直接国の競争力につながる文化' }
+    ],
+    risks: [
+      { name: '集団主義文化との孤立', level: '高', level_color: '#dc2626', fill_color: '#fca5a5', pct: 82 },
+      { name: '関係構築不足によるネットワーク不足', level: '高', level_color: '#dc2626', fill_color: '#fca5a5', pct: 74 },
+      { name: '文化摩擦の自己解釈困難', level: '中', level_color: '#d97706', fill_color: '#fcd34d', pct: 60 }
+    ],
+    dev_themes: [
+      { theme: 'Cross-Cultural Collaboration', text: 'チームプロジェクトへの意識的な参加を通じ、協働・協調スキルを体系的に鍛える' },
+      { theme: 'Relationship Investment', text: '「成果のための関係構築」として、意図的にグローバルネットワークに投資する習慣をつける' },
+      { theme: 'Cultural Curiosity', text: '未知の文化を「間違い」ではなく「別の合理性」として捉え、好奇心で接近する訓練をする' }
+    ],
+    actions: [
+      '毎月1回、異文化の人と意図的に1時間対話し、相手の価値観から学ぶ機会を設ける',
+      'チームプロジェクトに参加し、自分の判断を「チームの判断として提案する」コミュニケーション技術を磨く',
+      '「自分の独自性をグローバルで価値化する」というフレームで、スキルと経験を言語化・発信する'
+    ]
+  }
+]; // end TYPES
+
+/* ================================================================
+   6. AXIS DETAIL DATA
+================================================================ */
+var AXIS_DETAILS = {
+  Communicating: {
+    high: { feature: 'ローコンテクスト型（直接的）', practice: 'メール・会議で意図を明確・簡潔に言語化できる。欧米系パートナーとの信頼構築がスムーズ', caution: 'アジア・中東圏では「無礼」「配慮がない」と受け取られるリスクあり', global_strength: 'アメリカ・ドイツ・オーストラリアなどの直接コミュニケーション文化で高評価' },
+    low: { feature: 'ハイコンテクスト型（間接的）', practice: '言葉の行間・感情・関係性から意図を読み取る能力が高い。東アジア圏での信頼構築が得意', caution: '欧米系の「はっきり言わないと伝わらない」環境では意図が届かず機会を逃しやすい', global_strength: '中国・韓国・日本・タイなどの高コンテクスト文化圏での深い信頼構築' }
+  },
+  Evaluating: {
+    high: { feature: '直接的フィードバック型', practice: '批判的コメントを感情を排して伝えられる。チームの改善速度が速い', caution: 'アジア圏では「公開処刑」と受け取られ、関係が壊れるリスクあり', global_strength: '欧米型・北欧型の職場での評価サイクルが高速になり、チーム全体の質が上がる' },
+    low: { feature: '間接的フィードバック型', practice: '相手の自尊心を守りながら改善を促せる。日本・アジア圏での人材マネジメントに強い', caution: '欧米系は「何を指摘されているのか分からない」と不満を持つことがある', global_strength: 'アジア・中東圏での部下・後輩育成において深い信頼を獲得できる' }
+  },
+  Leading: {
+    high: { feature: 'フラット型リーダーシップ', practice: 'メンバーの意見を積極的に引き出し、全員参加型の意思決定ができる', caution: '階層を重視する文化圏（日本・韓国・中東）では「締まりがない」と見られることがある', global_strength: '北欧・西欧・カナダなどのエガリタリアン文化での高い評価と信頼' },
+    low: { feature: '階層型リーダーシップ', practice: '権威ある立場からの明確な指示と決定が得意。危機対応時のスピード決断が強み', caution: '自律性の高い文化圏（北欧・米西海岸）では「マイクロマネジメント」として反発を招くリスク', global_strength: '日本・韓国・中国・中東などの階層型文化圏での高いリーダーシップ評価' }
+  },
+  Deciding: {
+    high: { feature: 'コンセンサス型意思決定', practice: '多様な意見を統合した質の高い決定ができる。日本・北欧型の合意文化との高い親和性', caution: 'スピードが求められる場面でのコンセンサス型は致命的な遅さになることがある', global_strength: '北欧・日本での「全員納得型」プロジェクト推進で高い成功率' },
+    low: { feature: 'トップダウン型意思決定', practice: '迅速な判断と実行が得意。スタートアップや危機対応環境でのリーダーシップ発揮', caution: '北欧・日系企業では「独断的」「民主的でない」と批判を受けるリスクがある', global_strength: '米国・中国の「速く動く」文化での意思決定リーダーとしての評価' }
+  },
+  Trusting: {
+    high: { feature: '関係型信頼構築（Relationship-based）', practice: '人間関係を深めてから仕事をする。中東・ラテン・南欧での圧倒的な強み', caution: 'タスク型（米・独・北欧）の相手からは「時間の無駄」と見られることがある', global_strength: 'フランス・ブラジル・インド・サウジアラビアなどの関係型文化圏での信頼構築' },
+    low: { feature: 'タスク型信頼構築（Task-based）', practice: '実績・スキル・契約で信頼を確立できる。効率的な国際ビジネスが可能', caution: '関係型文化圏では「冷たい」「信頼できない」と感じられ、契約が成立しにくい', global_strength: '米国・ドイツ・北欧での業務ベースの高速信頼構築' }
+  },
+  Disagreeing: {
+    high: { feature: '建設的対立型（Confrontational）', practice: '会議で率直に異議を唱えられる。議論の質を高め、より良い意思決定に貢献できる', caution: '日本・東南アジアなどの「対立を避ける」文化圏では人間関係を損なうリスクあり', global_strength: 'フランス・イスラエル・アメリカなどの「対立は知性」とされる文化での高い評価' },
+    low: { feature: '対立回避型（Avoidant）', practice: '場の雰囲気を壊さず、関係を保ちながら問題を解決しようとする', caution: '欧米型組織では「意見がない人」「自信がない人」と誤解される可能性が高い', global_strength: '日本・韓国・タイなどの調和重視文化圏での高い人望と信頼' }
+  },
+  Scheduling: {
+    high: { feature: '厳密計画型（Monochronic）', practice: '締め切り・マイルストーン・スケジュールを厳守できる。ドイツ・日本・北欧系PMで強み', caution: '柔軟な時間感覚を持つ文化（中東・ラテン・南欧）からは「融通が利かない」と見られやすい', global_strength: 'ドイツ・スイス・日本・北欧などの「時間=信頼」の文化での高いプロ評価' },
+    low: { feature: '柔軟時間型（Polychronic）', practice: '状況変化に応じて優先順位を柔軟に変えられる。マルチタスクと即興対応が得意', caution: '厳密計画文化（ドイツ・日本）では「だらしない」「信頼できない」と評価される強いリスク', global_strength: '中東・ブラジル・インドなどのポリクロニック文化圏での自然な業務スタイル' }
+  },
+  Adapting: {
+    high: { feature: '高適応・文化切替型', practice: 'あらゆる文化環境に迅速に適応でき、異なるスタイルを状況に応じて切り替えられる', caution: '適応コストの蓄積と、自己アイデンティティの希薄化に注意が必要', global_strength: 'グローバルキャリアにおける最大の武器。どの文化圏でも一定以上のパフォーマンスが期待できる' },
+    low: { feature: '文化固定型', practice: '自己スタイルに一貫性があり、「ブレない軸」として評価されることもある', caution: '異文化環境での摩擦リスクが高く、赴任先での孤立・パフォーマンス低下につながりやすい', global_strength: '単一文化圏での深い専門性と信頼構築においては安定した強みを発揮できる' }
+  }
+};
+
+/* ================================================================
+   7. MID-POINT INSIGHTS
+================================================================ */
+var MID_INSIGHTS = [
+  '前半15問の回答から、あなたのコミュニケーション・フィードバック・意思決定スタイルの輪郭が見えてきました。「状況による（3）」の回答が多かった場合、後半では「実際にどちらの行動を取るか」をより具体的にイメージして答えてみてください。',
+  'ここまでの回答で、文化的摩擦リスクの高い領域が明確になりつつあります。後半15問は、信頼構築・対立耐性・異文化適応力という、海外赴任でのパフォーマンス格差を最も左右する核心部分です。'
+];
+
+/* ================================================================
+   8. STATE
+================================================================ */
+var State = { cur:0, answers:[], midShown:{}, timer:null };
+
+function resetState() {
+  State.cur = 0;
+  State.answers = new Array(QUESTIONS.length).fill(null);
+  State.midShown = {};
+  clearTimeout(State.timer);
+}
+
+/* ================================================================
+   9. SCREEN CONTROL
+================================================================ */
+function showScreen(id) {
+  var ss = document.querySelectorAll('.sc');
+  for (var i=0;i<ss.length;i++) ss[i].classList.remove('on');
+  document.getElementById('s-'+id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+/* ================================================================
+   10. QUESTION RENDERING
+================================================================ */
+function renderQuestion() {
+  var q = QUESTIONS[State.cur];
+  var n = State.cur + 1;
+  var cfg = AXIS_CONFIG[q.axis];
+
+  // Progress
+  document.getElementById('progFill').style.width = Math.round(n/QUESTIONS.length*100)+'%';
+  document.getElementById('qCounter').textContent = n + ' / ' + QUESTIONS.length;
+
+  // Axis pill
+  var pill = document.getElementById('axisPill');
+  pill.textContent = q.axis;
+  pill.style.background = cfg.pill_bg;
+  pill.style.color = cfg.pill_color;
+  pill.style.borderColor = cfg.pill_border;
+
+  // Number & tag
+  document.getElementById('qNum').textContent = n < 10 ? '0'+n : ''+n;
+  var tag = document.getElementById('qAxisTag');
+  tag.textContent = '▸ ' + q.axis + ' — ' + cfg.jp;
+  tag.style.color = cfg.color;
+
+  // Scenario card
+  var scenEl = document.getElementById('qScenario');
+  if (q.scenario) {
+    scenEl.style.display = 'block';
+    document.getElementById('qScenarioText').textContent = q.scenario;
+  } else {
+    scenEl.style.display = 'none';
+  }
+
+  // Question text with fade animation
+  var textEl = document.getElementById('qText');
+  textEl.style.animation = 'none';
+  void textEl.offsetWidth;
+  textEl.style.animation = 'fadeUp .5s cubic-bezier(.22,1,.36,1) both';
+  textEl.textContent = q.text;
+
+  // Scene annotation
+  var sceneNote = document.getElementById('qSceneNote');
+  if (q.scene) {
+    sceneNote.style.display = 'flex';
+    document.getElementById('qSceneNoteText').textContent = q.scene;
+    var partyEl = document.getElementById('qSceneParty');
+    if (q.party) {
+      partyEl.style.display = 'inline';
+      partyEl.textContent = '対象: ' + q.party;
+    } else {
+      partyEl.style.display = 'none';
+    }
+  } else {
+    sceneNote.style.display = 'none';
+  }
+
+  // Hint
+  document.getElementById('qHint').textContent = q.hint ? '📌 ' + q.hint : '';
+
+  // Tradeoff note
+  var tradeoffEl = document.getElementById('qTradeoff');
+  if (q.tradeoff) {
+    tradeoffEl.style.display = 'block';
+    document.getElementById('qTradeoffText').textContent = q.tradeoff;
+  } else {
+    tradeoffEl.style.display = 'none';
+  }
+
+  // Answer buttons — restore selected state
+  var btns = document.querySelectorAll('.ans-btn');
+  for (var i=0;i<btns.length;i++) {
+    btns[i].classList.toggle('sel', State.answers[State.cur] === i+1);
+  }
+
+  // Back button
+  document.getElementById('btnBack').style.visibility = State.cur === 0 ? 'hidden' : 'visible';
+  syncNext();
+}
+
+function syncNext() {
+  var btn = document.getElementById('btnNext');
+  var hasAnswer = State.answers[State.cur] !== null;
+  btn.classList.toggle('rdy', hasAnswer);
+}
+
+/* ================================================================
+   11. SCORING — 行動ベース・加重正規化・中央回答補正
+   
+   設計思想：
+   A) 各軸の問題数が異なる（Adapting=6問、他=4問）ため、
+      単純平均ではなくすべての軸を0〜100に正規化して比較可能にする。
+   
+   B) 日本人の「3を選びやすい」傾向への補正：
+      ある軸の全回答が3ならば、それは「立場不明・曖昧」を意味する。
+      midRatioが高い軸ほど、スコアを中央(50%)方向へ引き戻す。
+      係数1.5 = 全問3なら最大7.5pt引き戻す（約15%分の意味）。
+   
+   C) スコアレンジ：0〜100（%表示）
+      1点=20, 2点=40, 3点=60, 4点=80, 5点=100 が理論上の最大。
+      補正後の下限は25（最低でも回答の意思を残す）。
+================================================================ */
+function calcScores() {
+  var acc = {};
+  AXES.forEach(function(a) {
+    acc[a] = { rawSum: 0, count: 0, midCount: 0 };
+  });
+
+  QUESTIONS.forEach(function(q, i) {
+    var raw = (State.answers[i] !== null) ? State.answers[i] : 3;
+    // reverse問は5点スケールを反転（1↔5, 2↔4, 3=3）
+    var score = q.reverse ? (6 - raw) : raw;
+    acc[q.axis].rawSum += score;
+    acc[q.axis].count++;
+    if (raw === 3) acc[q.axis].midCount++;
+  });
+
+  var result = {};
+  AXES.forEach(function(a) {
+    var d = acc[a];
+    // 平均スコア（1〜5のスケール）
+    var avg = d.rawSum / d.count;
+    // 0〜100への線形マッピング：avg=1→20, avg=5→100
+    var pct = (avg - 1) / 4 * 80 + 20;
+    // 中央回答補正：全問3なら60pt → 50pt方向に引き戻す
+    // midRatio=1.0 のとき最大7.5pt補正（係数7.5）
+    var midRatio = d.midCount / d.count;
+    var corrected = pct - (midRatio * 7.5);
+    // クリップ：最低25、最高98
+    result[a] = Math.max(25, Math.min(98, Math.round(corrected)));
+  });
+  return result;
+}
+
+/* ----------------------------------------------------------------
+   pickType — プロファイル距離スコアリング方式
+   
+   設計思想：
+   単純な閾値チェーンは「条件を一つでも外れるとfallback」という
+   脆弱な構造になる。代わりに、各タイプの「理想軸プロファイル」
+   との「一致度スコア」を計算し、最も一致するタイプを選ぶ。
+   
+   各タイプに「重要軸×期待方向（高/低）×重み」を定義し、
+   ユーザースコアとの距離を計算。一致度が最大のタイプを採用。
+   
+   重みの意味：
+     2.0 = このタイプの定義上必須の軸
+     1.5 = 強く関連する軸
+     1.0 = 補助的に参照する軸
+     -1.0 = このタイプと逆相関する軸（高い = 不一致）
+---------------------------------------------------------------- */
+function pickType(scores) {
+
+  // タイプごとの「軸期待プロファイル」を定義
+  // { axis, direction: 'high'|'low', weight }
+  // direction='high' → スコアが高いほど一致, 'low' → 低いほど一致
+  var profiles = [
+    /* 0: Global Integrator — 全軸バランス型 */
+    {
+      weights: [
+        { axis:'Adapting',      dir:'high', w:2.0 },
+        { axis:'Communicating', dir:'high', w:1.5 },
+        { axis:'Trusting',      dir:'high', w:1.5 },
+        { axis:'Disagreeing',   dir:'high', w:1.0 },
+        { axis:'Leading',       dir:'high', w:1.0 },
+        { axis:'Evaluating',    dir:'high', w:1.0 }
+      ]
+    },
+    /* 1: Strategic Challenger — 直接型・対立耐性型 */
+    {
+      weights: [
+        { axis:'Evaluating',    dir:'high', w:2.0 },
+        { axis:'Disagreeing',   dir:'high', w:2.0 },
+        { axis:'Communicating', dir:'high', w:1.5 },
+        { axis:'Leading',       dir:'high', w:1.0 },
+        { axis:'Trusting',      dir:'low',  w:1.0 },  // 関係型は低め
+        { axis:'Adapting',      dir:'high', w:0.5 }
+      ]
+    },
+    /* 2: Relationship Builder — 関係型・間接型 */
+    {
+      weights: [
+        { axis:'Trusting',      dir:'high', w:2.0 },
+        { axis:'Communicating', dir:'low',  w:1.5 },  // High Context寄り
+        { axis:'Disagreeing',   dir:'low',  w:1.5 },  // 対立回避
+        { axis:'Adapting',      dir:'high', w:1.0 },
+        { axis:'Evaluating',    dir:'low',  w:1.0 }   // 間接FB
+      ]
+    },
+    /* 3: Consensus Harmonizer — 合意型・階層型 */
+    {
+      weights: [
+        { axis:'Deciding',      dir:'high', w:2.0 },  // コンセンサス
+        { axis:'Disagreeing',   dir:'low',  w:2.0 },  // 対立回避
+        { axis:'Trusting',      dir:'high', w:1.5 },
+        { axis:'Leading',       dir:'low',  w:1.0 },  // 階層型
+        { axis:'Scheduling',    dir:'high', w:1.0 }   // 計画型
+      ]
+    },
+    /* 4: Adaptive Switcher — 超高適応・柔軟型 */
+    {
+      weights: [
+        { axis:'Adapting',      dir:'high', w:2.5 },  // 最重要
+        { axis:'Communicating', dir:'high', w:1.5 },
+        { axis:'Scheduling',    dir:'low',  w:1.5 },  // 柔軟時間型
+        { axis:'Disagreeing',   dir:'high', w:1.0 },
+        { axis:'Leading',       dir:'high', w:0.5 }
+      ]
+    },
+    /* 5: Independent Pioneer — 自律型・低関係型 */
+    {
+      weights: [
+        { axis:'Adapting',      dir:'low',  w:2.0 },  // 文化固定型
+        { axis:'Leading',       dir:'high', w:2.0 },  // フラット自律
+        { axis:'Trusting',      dir:'low',  w:1.5 },  // タスク型
+        { axis:'Deciding',      dir:'low',  w:1.0 },  // トップダウン
+        { axis:'Disagreeing',   dir:'high', w:0.5 }
+      ]
+    }
+  ];
+
+  // 各タイプの一致度を計算
+  var typeScores = profiles.map(function(profile) {
+    var total = 0;
+    var weightSum = 0;
+    profile.weights.forEach(function(item) {
+      var s = scores[item.axis]; // 0〜100
+      // 一致度：high期待なら s/100、low期待なら (100-s)/100
+      var match = (item.dir === 'high') ? (s / 100) : ((100 - s) / 100);
+      total += match * item.w;
+      weightSum += item.w;
+    });
+    return (weightSum > 0) ? (total / weightSum) : 0;
+  });
+
+  // 最高スコアのタイプを選択
+  var best = 0;
+  typeScores.forEach(function(ts, i) {
+    if (ts > typeScores[best]) best = i;
+  });
+
+  return TYPES[best];
+}
+
+/* ================================================================
+   12. RADAR CHART
+================================================================ */
+var radarInstance = null;
+function drawRadar(scores) {
+  if (radarInstance) { radarInstance.destroy(); radarInstance = null; }
+  var ctx = document.getElementById('radarChart').getContext('2d');
+  var labels = AXES.map(function(a) { return AXIS_CONFIG[a].jp; });
+  var data = AXES.map(function(a) { return scores[a]; });
+  var jpData = AXES.map(function(a) { return JP_AVERAGES[a]; });
+
+  radarInstance = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'あなた',
+          data: data,
+          backgroundColor: 'rgba(37,99,235,.12)',
+          borderColor: 'rgba(37,99,235,.85)',
+          borderWidth: 2.5,
+          pointBackgroundColor: '#2563eb',
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7
+        },
+        {
+          label: '日本人平均',
+          data: jpData,
+          backgroundColor: 'rgba(0,0,0,.04)',
+          borderColor: 'rgba(0,0,0,.2)',
+          borderWidth: 1.5,
+          borderDash: [4,4],
+          pointBackgroundColor: 'rgba(0,0,0,.3)',
+          pointBorderColor: '#fff',
+          pointBorderWidth: 1,
+          pointRadius: 3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      animation: { duration:1200, easing:'easeInOutQuart' },
+      scales: {
+        r: {
+          min:0, max:100,
+          ticks: { display:false, stepSize:20 },
+          grid: { color:'rgba(10,28,48,.08)' },
+          angleLines: { color:'rgba(10,28,48,.08)' },
+          pointLabels: {
+            font:{ size:11, family:"'DM Sans',sans-serif", weight:'600' },
+            color:'#1a2d4a'
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          display:true,
+          position:'bottom',
+          labels: { font:{ size:11 }, padding:16 }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) { return ctx.dataset.label + ': ' + ctx.parsed.r + '%'; }
+          }
+        }
+      }
+    }
+  });
+}
+
+/* ================================================================
+   13. RESULT BUILDER — v3 enhanced
+================================================================ */
+function buildResult() {
+  var scores = calcScores();
+  var type = pickType(scores);
+
+  showScreen('result');
+
+  // — Hero —
+  document.getElementById('rTypeName').textContent = type.name;
+  document.getElementById('rTagline').textContent = type.tagline;
+
+  var lb = document.getElementById('rLevelBadge');
+  lb.textContent = type.level;
+  lb.style.color = type.level_color;
+  lb.style.borderColor = type.level_color;
+  lb.style.background = hexToRgba(type.level_color, .1);
+
+  // Sub-attrs
+  document.getElementById('rSubAttrs').innerHTML = type.sub_attrs.map(function(a) {
+    return '<span class="sub-attr">' + a + '</span>';
+  }).join('');
+
+  // — KPI values —
+  var overall  = Math.round(AXES.reduce(function(s,a) { return s + scores[a]; }, 0) / AXES.length);
+  var adaptScore = scores.Adapting;
+  var topAxis  = AXES.reduce(function(best,a) { return scores[a] > scores[best] ? a : best; }, AXES[0]);
+  var topScore = scores[topAxis];
+
+  // Counter-up animation helper
+  function countUp(el, target, suffix, duration) {
+    suffix = suffix || '';
+    duration = duration || 1200;
+    var start = 0; var step = duration / 60;
+    var inc = target / (duration / (1000/60));
+    var cur = 0;
+    var t = setInterval(function() {
+      cur = Math.min(cur + inc, target);
+      el.childNodes[0].textContent = Math.round(cur);
+      if (cur >= target) clearInterval(t);
+    }, 1000/60);
+  }
+
+  // Populate primary
+  var overallEl = document.getElementById('heroOverall');
+  overallEl.innerHTML = '0<span class="hero-score-unit">%</span>';
+  setTimeout(function() { countUp(overallEl, overall); }, 300);
+
+  // Populate secondaries
+  var adaptEl = document.getElementById('heroAdapt');
+  adaptEl.innerHTML = '0<span class="unit">%</span>';
+  setTimeout(function() { countUp(adaptEl, adaptScore, '%', 1000); }, 500);
+
+  var topScoreEl = document.getElementById('heroTopScore');
+  topScoreEl.innerHTML = '0<span class="unit">%</span>';
+  setTimeout(function() { countUp(topScoreEl, topScore, '%', 1000); }, 650);
+  document.getElementById('heroTopAxis').textContent = AXIS_CONFIG[topAxis].jp;
+
+  // — Radar (with JP average) —
+  setTimeout(function() { drawRadar(scores); }, 100);
+
+  // — Axis bars —
+  var barsEl = document.getElementById('axisBars');
+  barsEl.innerHTML = '';
+  AXES.forEach(function(a) {
+    var cfg = AXIS_CONFIG[a];
+    var pct = scores[a];
+    var div = document.createElement('div');
+    div.className = 'axis-bar-item';
+    div.innerHTML =
+      '<div class="axis-bar-meta">' +
+        '<span class="axis-bar-name">' + cfg.jp + ' <span style="font-weight:400;font-size:10px;color:#9aaabe">(' + a + ')</span></span>' +
+        '<span class="axis-bar-val" style="color:' + cfg.color + '">' + pct + '%</span>' +
+      '</div>' +
+      '<div class="axis-bar-track"><div class="axis-bar-fill" id="bar-'+a+'" style="background:'+cfg.color+'"></div></div>' +
+      '<div class="axis-bar-poles"><span>' + cfg.poles[0] + '</span><span>' + cfg.poles[1] + '</span></div>';
+    barsEl.appendChild(div);
+  });
+  requestAnimationFrame(function() {
+    AXES.forEach(function(a) {
+      var el = document.getElementById('bar-'+a);
+      if (el) setTimeout(function() { el.style.width = scores[a]+'%'; }, 200);
+    });
+  });
+
+  // — Comparison table: You vs Japan Average —
+  var tbody = document.getElementById('compTableBody');
+  tbody.innerHTML = '';
+  AXES.forEach(function(a) {
+    var cfg = AXIS_CONFIG[a];
+    var you = scores[a];
+    var jpAvg = JP_AVERAGES[a];
+    var diff = you - jpAvg;
+    var diffSign = diff > 0 ? '+' : '';
+    var diffColor = diff > 15 ? '#059669' : diff < -15 ? '#dc2626' : '#d97706';
+    var badgeText = diff > 15 ? '平均超' : diff < -15 ? '平均以下' : '±平均';
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><span class="comp-axis-name" style="color:'+cfg.color+'">' + cfg.jp + '</span></td>' +
+      '<td class="comp-you" style="color:'+cfg.color+'">' + you + '%</td>' +
+      '<td class="comp-avg">' + jpAvg + '%</td>' +
+      '<td class="comp-bar-cell">' +
+        '<div class="comp-bar-wrap">' +
+          '<div class="comp-bar-avg" style="width:'+jpAvg+'%"></div>' +
+          '<div class="comp-bar-you" id="cbar-'+a+'" style="width:0%;background:'+cfg.color+'"></div>' +
+        '</div>' +
+      '</td>' +
+      '<td><span class="comp-badge" style="color:'+diffColor+';border-color:'+diffColor+';background:'+hexToRgba(diffColor,.08)+'">' +
+        diffSign+diff+'% ' + badgeText +
+      '</span></td>';
+    tbody.appendChild(tr);
+  });
+  setTimeout(function() {
+    AXES.forEach(function(a) {
+      var el = document.getElementById('cbar-'+a);
+      if (el) el.style.width = scores[a]+'%';
+    });
+  }, 400);
+
+  // — Summary —
+  document.getElementById('summaryText').innerHTML = type.summary;
+
+  // — Strengths —
+  document.getElementById('strengthsGrid').innerHTML = type.strengths.map(function(s) {
+    return '<div class="item-card strength-card"><div class="item-card-ico">' + s.icon + '</div><div class="item-card-text">' + s.text + '</div></div>';
+  }).join('');
+
+  // — Challenges —
+  document.getElementById('challengesGrid').innerHTML = type.challenges.map(function(c) {
+    return '<div class="item-card challenge-card"><div class="item-card-ico">' + c.icon + '</div><div class="item-card-text">' + c.text + '</div></div>';
+  }).join('');
+
+  // — Friction —
+  document.getElementById('frictionList').innerHTML = type.friction.map(function(f) {
+    return '<div class="friction-item"><div class="friction-icon">' + f.icon + '</div><div class="friction-info"><div class="friction-title">' + f.title + '</div><div class="friction-desc">' + f.desc + '</div></div></div>';
+  }).join('');
+
+  // — Stress Environments (v3 new) —
+  document.getElementById('stressList').innerHTML = type.stressEnvs.map(function(s) {
+    return '<div class="stress-item"><div class="stress-icon">' + s.icon + '</div><div class="stress-text">' + s.text + '</div></div>';
+  }).join('');
+
+  // — Org grid —
+  document.getElementById('orgGrid').innerHTML = type.orgs.map(function(o) {
+    var fitStyle = 'color:'+o.fit_color+';border-color:'+o.fit_color+';background:'+hexToRgba(o.fit_color,.08);
+    return '<div class="org-card"><div class="org-compat"><div class="org-name">' + o.name + '</div><span class="org-fit" style="'+fitStyle+'">' + o.fit + '</span></div><div class="org-desc">' + o.desc + '</div></div>';
+  }).join('');
+
+  // — Culture Gaps (v3 new) —
+  var gapEl = document.getElementById('gapCards');
+  gapEl.innerHTML = CULTURE_GAPS.map(function(g) {
+    return '<div class="gap-card">' +
+      '<div class="gap-card-head">' +
+        '<div class="gap-country-flag">' + g.from.split(' ')[0] + '</div>' +
+        '<div class="gap-country-route">' + g.from + ' <span class="gap-arrow">→</span> ' + g.to + '</div>' +
+      '</div>' +
+      '<div class="gap-items">' +
+        g.gaps.map(function(item) {
+          return '<div class="gap-item"><div class="gap-item-dot"></div><div><span class="gap-item-main">' + item.main + '：</span>' + item.desc + '</div></div>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  // — Axis detail accordions —
+  var detailsEl = document.getElementById('axisDetails');
+  detailsEl.innerHTML = '';
+  AXES.forEach(function(a) {
+    var cfg = AXIS_CONFIG[a];
+    var pct = scores[a];
+    var variant = pct >= 50 ? 'high' : 'low';
+    var detail = AXIS_DETAILS[a][variant];
+    var card = document.createElement('div');
+    card.className = 'axis-detail-card';
+    card.innerHTML =
+      '<div class="axis-detail-header" onclick="toggleAxisDetail(this.parentElement)">' +
+        '<div class="axis-detail-left">' +
+          '<div class="axis-detail-dot" style="background:'+cfg.color+'"></div>' +
+          '<div class="axis-detail-name">' + cfg.jp + ' (' + a + ')</div>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:12px">' +
+          '<span class="axis-detail-score" style="color:'+cfg.color+'">' + pct + '%</span>' +
+          '<span class="axis-detail-chevron">▼</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="axis-detail-body">' +
+        '<p style="font-size:12px;color:var(--slate-600);margin-bottom:8px;font-family:\'DM Mono\',monospace;letter-spacing:.5px">▸ ' + detail.feature + '</p>' +
+        '<div class="axis-detail-grid">' +
+          '<div class="axis-detail-sub"><div class="axis-detail-sub-lbl">実務での現れ方</div><div class="axis-detail-sub-tx">' + detail.practice + '</div></div>' +
+          '<div class="axis-detail-sub"><div class="axis-detail-sub-lbl">注意点・リスク</div><div class="axis-detail-sub-tx">' + detail.caution + '</div></div>' +
+          '<div class="axis-detail-sub" style="grid-column:1/-1"><div class="axis-detail-sub-lbl">海外環境での強み</div><div class="axis-detail-sub-tx">' + detail.global_strength + '</div></div>' +
+        '</div>' +
+      '</div>';
+    detailsEl.appendChild(card);
+  });
+
+  // — Work styles (v3 new) —
+  document.getElementById('workstyleTags').innerHTML = type.workstyles.map(function(w) {
+    return '<span class="tag tag-workstyle">' + w + '</span>';
+  }).join('');
+
+  // — Careers —
+  document.getElementById('careerTags').innerHTML = type.careers.map(function(c) {
+    return '<span class="tag tag-career">' + c + '</span>';
+  }).join('');
+
+  // — Industries —
+  document.getElementById('industryTags').innerHTML = type.industries.map(function(ind) {
+    return '<span class="tag tag-industry">' + ind + '</span>';
+  }).join('');
+
+  // — Countries with reasons (v3 enhanced) —
+  document.getElementById('countryCards').innerHTML = '<div class="gap-cards">' +
+    type.countries.map(function(c) {
+      return '<div class="gap-card">' +
+        '<div class="gap-card-head">' +
+          '<div class="gap-country-flag">' + c.flag + '</div>' +
+          '<div class="gap-country-route">' + c.flag + ' ' + c.name + '</div>' +
+        '</div>' +
+        '<div class="gap-items"><div class="gap-item"><div class="gap-item-dot" style="background:#2563eb"></div><div>' + c.reason + '</div></div></div>' +
+      '</div>';
+    }).join('') +
+  '</div>';
+
+  // — Risk bars —
+  var riskEl = document.getElementById('riskList');
+  riskEl.innerHTML = '';
+  type.risks.forEach(function(r) {
+    var div = document.createElement('div');
+    div.className = 'risk-item';
+    div.innerHTML =
+      '<div class="risk-top">' +
+        '<span class="risk-name">' + r.name + '</span>' +
+        '<span class="risk-label" style="color:'+r.level_color+';background:'+hexToRgba(r.level_color,.1)+';border:1px solid '+r.level_color+'">' + r.level + '</span>' +
+      '</div>' +
+      '<div class="risk-bar-track"><div class="risk-bar-fill" id="risk-'+sanitize(r.name)+'" style="background:'+r.fill_color+'"></div></div>';
+    riskEl.appendChild(div);
+    setTimeout(function(name, pct) {
+      return function() {
+        var el = document.getElementById('risk-'+sanitize(name));
+        if (el) el.style.width = pct+'%';
+      };
+    }(r.name, r.pct), 300);
+  });
+
+  // — Dev themes —
+  document.getElementById('devList').innerHTML = type.dev_themes.map(function(d,i) {
+    return '<div class="dev-item"><div class="dev-num">'+(i+1)+'</div><div class="dev-content"><div class="dev-theme">'+d.theme+'</div><div class="dev-text">'+d.text+'</div></div></div>';
+  }).join('');
+
+  // — Actions —
+  document.getElementById('actionList').innerHTML = type.actions.map(function(a,i) {
+    return '<div class="action-item"><div class="action-badge">'+(i+1)+'</div><div class="action-text">'+a+'</div></div>';
+  }).join('');
+}
+
+/* ================================================================
+   14. HELPERS
+================================================================ */
+function ringHTML(label, val, isRect, axisName) {
+  if (isRect) {
+    return '<div class="score-ring-item">' +
+      '<div class="score-ring-val rect">' +
+        '<span class="ring-axis-name">' + axisName + '</span>' +
+        '<span class="ring-axis-score">' + val + '</span>' +
+      '</div>' +
+      '<div class="score-ring-label">' + label + '</div>' +
+    '</div>';
+  }
+  return '<div class="score-ring-item"><div class="score-ring-val">' + val + '</div><div class="score-ring-label">' + label + '</div></div>';
+}
+
+function hexToRgba(hex, alpha) {
+  var r = parseInt(hex.slice(1,3),16);
+  var g = parseInt(hex.slice(3,5),16);
+  var b = parseInt(hex.slice(5,7),16);
+  return 'rgba('+r+','+g+','+b+','+alpha+')';
+}
+
+function sanitize(s) { return s.replace(/[^a-zA-Z0-9]/g,'_'); }
+
+function toggleAxisDetail(card) { card.classList.toggle('open'); }
+window.toggleAxisDetail = toggleAxisDetail;
+
+/* ================================================================
+   15. LOADING SEQUENCE
+================================================================ */
+function runLoading() {
+  showScreen('load');
+  for (var i=0;i<5;i++) {
+    (function(idx) {
+      setTimeout(function() {
+        document.getElementById('ls'+idx).classList.add('done');
+      }, 900*(idx+1));
+    })(i);
+  }
+  setTimeout(buildResult, 5600);
+}
+
+/* ================================================================
+   16. APP INTERFACE
+================================================================ */
+window.App = {
+  start: function() {
+    showScreen('q');
+    renderQuestion();
+  },
+
+  pick: function(val) {
+    State.answers[State.cur] = val;
+    var btns = document.querySelectorAll('.ans-btn');
+    for (var i=0;i<btns.length;i++) btns[i].classList.toggle('sel', i+1===val);
+    syncNext();
+    clearTimeout(State.timer);
+    State.timer = setTimeout(function() {
+      if (State.answers[State.cur] !== null) App.advance();
+    }, 440);
+  },
+
+  prev: function() {
+    clearTimeout(State.timer);
+    if (State.cur > 0) { State.cur--; renderQuestion(); }
+  },
+
+  next: function() {
+    clearTimeout(State.timer);
+    if (State.answers[State.cur] !== null) App.advance();
+  },
+
+  advance: function() {
+    var next = State.cur + 1;
+    if (next === 15 && !State.midShown[15]) {
+      State.midShown[15] = true;
+      document.getElementById('midTx').textContent = MID_INSIGHTS[0];
+      showScreen('mid');
+      return;
+    }
+    if (State.cur < QUESTIONS.length - 1) {
+      State.cur++;
+      renderQuestion();
+    } else {
+      runLoading();
+    }
+  },
+
+  continueMid: function() {
+    State.cur++;
+    showScreen('q');
+    renderQuestion();
+  },
+
+  reset: function() {
+    resetState();
+    if (radarInstance) { radarInstance.destroy(); radarInstance = null; }
+    showScreen('intro');
+  }
+};
+
+// Init
+resetState();
+
+})(); // end IIFE
+</script>
+</body>
+</html>
